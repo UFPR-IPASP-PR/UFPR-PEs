@@ -1,0 +1,107 @@
+============================================================
+ RELATÓRIO DE AVALIAÇÃO - MOSAICO PROGRESSIVO (7 Emoções)
+ Modelo: MOSAIC7/MOS_mos_s_epoch_48
+============================================================
+
+-> Ignoradas globalmente (vazamento): 0
+-> Ignoradas globalmente (sem anotação): 0
+
+############################################################
+ REGIME: 1 Foto (Full)
+############################################################
+Acurácia Global : 28.03%
+Total Examinadas: 3500
+Total Acertos   : 981
+Sem Rosto       : 0
+Falha de Canvas : 0
+
+Emoção: ANGER      | Acurácia:  7.40% | Examinadas:  500 | Acertos:   37
+    -> Distribuição de Palpites: DISGUST (241) | SURPRISE (124) | ANGER (37) | NEUTRAL (32) | HAPPY (24) | SAD (23) | FEAR (19)
+Emoção: DISGUST    | Acurácia: 60.80% | Examinadas:  500 | Acertos:  304
+    -> Distribuição de Palpites: DISGUST (304) | SURPRISE (97) | HAPPY (42) | NEUTRAL (21) | ANGER (15) | FEAR (12) | SAD (9)
+Emoção: FEAR       | Acurácia:  3.60% | Examinadas:  500 | Acertos:   18
+    -> Distribuição de Palpites: SURPRISE (279) | DISGUST (132) | HAPPY (27) | NEUTRAL (21) | FEAR (18) | ANGER (16) | SAD (7)
+Emoção: HAPPY      | Acurácia: 58.20% | Examinadas:  500 | Acertos:  291
+    -> Distribuição de Palpites: HAPPY (291) | DISGUST (168) | SURPRISE (24) | ANGER (6) | NEUTRAL (5) | FEAR (3) | SAD (3)
+Emoção: SAD        | Acurácia:  4.60% | Examinadas:  500 | Acertos:   23
+    -> Distribuição de Palpites: DISGUST (229) | SURPRISE (131) | HAPPY (44) | NEUTRAL (31) | ANGER (24) | SAD (23) | FEAR (18)
+Emoção: SURPRISE   | Acurácia: 55.20% | Examinadas:  500 | Acertos:  276
+    -> Distribuição de Palpites: SURPRISE (276) | DISGUST (129) | HAPPY (42) | FEAR (23) | ANGER (13) | NEUTRAL (9) | SAD (8)
+Emoção: NEUTRAL    | Acurácia:  6.40% | Examinadas:  500 | Acertos:   32
+    -> Distribuição de Palpites: DISGUST (183) | SURPRISE (174) | ANGER (33) | NEUTRAL (32) | FEAR (31) | SAD (31) | HAPPY (16)
+
+
+############################################################
+ REGIME: 2 Fotos (Mosaico)
+############################################################
+Acurácia Global : 32.63%
+Total Examinadas: 3500
+Total Acertos   : 1142
+Sem Rosto       : 1
+Falha de Canvas : 0
+
+Emoção: ANGER      | Acurácia: 22.40% | Examinadas:  500 | Acertos:  112
+    -> Distribuição de Palpites: DISGUST (237) | ANGER (112) | SURPRISE (72) | NEUTRAL (32) | SAD (26) | FEAR (12) | HAPPY (9)
+Emoção: DISGUST    | Acurácia: 65.00% | Examinadas:  500 | Acertos:  325
+    -> Distribuição de Palpites: DISGUST (325) | ANGER (65) | SURPRISE (50) | NEUTRAL (20) | HAPPY (17) | SAD (14) | FEAR (9)
+Emoção: FEAR       | Acurácia:  6.00% | Examinadas:  500 | Acertos:   30
+    -> Distribuição de Palpites: SURPRISE (261) | DISGUST (86) | ANGER (57) | FEAR (30) | NEUTRAL (27) | HAPPY (22) | SAD (17)
+Emoção: HAPPY      | Acurácia: 57.20% | Examinadas:  500 | Acertos:  286
+    -> Distribuição de Palpites: HAPPY (286) | DISGUST (149) | SURPRISE (28) | ANGER (18) | NEUTRAL (14) | FEAR (3) | SAD (2)
+Emoção: SAD        | Acurácia:  7.00% | Examinadas:  500 | Acertos:   35
+    -> Distribuição de Palpites: DISGUST (246) | SURPRISE (80) | ANGER (54) | NEUTRAL (46) | SAD (35) | HAPPY (24) | FEAR (15)
+Emoção: SURPRISE   | Acurácia: 54.00% | Examinadas:  500 | Acertos:  270
+    -> Distribuição de Palpites: SURPRISE (270) | DISGUST (101) | HAPPY (39) | ANGER (35) | NEUTRAL (27) | FEAR (14) | SAD (13) | SEM ROSTO (1)
+Emoção: NEUTRAL    | Acurácia: 16.80% | Examinadas:  500 | Acertos:   84
+    -> Distribuição de Palpites: DISGUST (171) | SURPRISE (153) | NEUTRAL (84) | ANGER (48) | SAD (19) | FEAR (14) | HAPPY (11)
+
+
+############################################################
+ REGIME: 4 Fotos (Mosaico)
+############################################################
+Acurácia Global : 33.26%
+Total Examinadas: 3500
+Total Acertos   : 1164
+Sem Rosto       : 1
+Falha de Canvas : 0
+
+Emoção: ANGER      | Acurácia: 21.60% | Examinadas:  500 | Acertos:  108
+    -> Distribuição de Palpites: DISGUST (239) | ANGER (108) | SURPRISE (75) | SAD (29) | NEUTRAL (28) | HAPPY (11) | FEAR (10)
+Emoção: DISGUST    | Acurácia: 67.00% | Examinadas:  500 | Acertos:  335
+    -> Distribuição de Palpites: DISGUST (335) | SURPRISE (58) | ANGER (48) | NEUTRAL (21) | HAPPY (18) | FEAR (11) | SAD (9)
+Emoção: FEAR       | Acurácia:  7.80% | Examinadas:  500 | Acertos:   39
+    -> Distribuição de Palpites: SURPRISE (241) | DISGUST (92) | ANGER (61) | FEAR (39) | NEUTRAL (34) | HAPPY (20) | SAD (13)
+Emoção: HAPPY      | Acurácia: 55.60% | Examinadas:  500 | Acertos:  278
+    -> Distribuição de Palpites: HAPPY (278) | DISGUST (161) | SURPRISE (34) | NEUTRAL (13) | ANGER (11) | SAD (2) | FEAR (1)
+Emoção: SAD        | Acurácia:  7.00% | Examinadas:  500 | Acertos:   35
+    -> Distribuição de Palpites: DISGUST (233) | SURPRISE (84) | ANGER (58) | NEUTRAL (58) | SAD (35) | HAPPY (19) | FEAR (13)
+Emoção: SURPRISE   | Acurácia: 55.80% | Examinadas:  500 | Acertos:  279
+    -> Distribuição de Palpites: SURPRISE (279) | DISGUST (105) | HAPPY (37) | NEUTRAL (30) | ANGER (27) | FEAR (11) | SAD (10) | SEM ROSTO (1)
+Emoção: NEUTRAL    | Acurácia: 18.00% | Examinadas:  500 | Acertos:   90
+    -> Distribuição de Palpites: DISGUST (159) | SURPRISE (158) | NEUTRAL (90) | ANGER (49) | SAD (21) | FEAR (17) | HAPPY (6)
+
+
+############################################################
+ REGIME: 6 a 9 Fotos (Mosaico)
+############################################################
+Acurácia Global : 34.97%
+Total Examinadas: 3500
+Total Acertos   : 1224
+Sem Rosto       : 2
+Falha de Canvas : 0
+
+Emoção: ANGER      | Acurácia: 28.20% | Examinadas:  500 | Acertos:  141
+    -> Distribuição de Palpites: DISGUST (185) | ANGER (141) | SAD (63) | SURPRISE (39) | NEUTRAL (35) | FEAR (26) | HAPPY (11)
+Emoção: DISGUST    | Acurácia: 59.60% | Examinadas:  500 | Acertos:  298
+    -> Distribuição de Palpites: DISGUST (298) | ANGER (65) | SURPRISE (42) | SAD (40) | NEUTRAL (22) | HAPPY (17) | FEAR (15) | SEM ROSTO (1)
+Emoção: FEAR       | Acurácia: 21.00% | Examinadas:  500 | Acertos:  105
+    -> Distribuição de Palpites: SURPRISE (151) | FEAR (105) | DISGUST (97) | SAD (54) | ANGER (49) | NEUTRAL (27) | HAPPY (17)
+Emoção: HAPPY      | Acurácia: 53.40% | Examinadas:  500 | Acertos:  267
+    -> Distribuição de Palpites: HAPPY (267) | DISGUST (174) | SURPRISE (34) | NEUTRAL (10) | ANGER (8) | FEAR (5) | SAD (2)
+Emoção: SAD        | Acurácia: 27.00% | Examinadas:  500 | Acertos:  135
+    -> Distribuição de Palpites: DISGUST (172) | SAD (135) | ANGER (56) | NEUTRAL (40) | SURPRISE (39) | FEAR (34) | HAPPY (24)
+Emoção: SURPRISE   | Acurácia: 43.20% | Examinadas:  500 | Acertos:  216
+    -> Distribuição de Palpites: SURPRISE (216) | DISGUST (118) | FEAR (43) | ANGER (41) | HAPPY (29) | SAD (28) | NEUTRAL (24) | SEM ROSTO (1)
+Emoção: NEUTRAL    | Acurácia: 12.40% | Examinadas:  500 | Acertos:   62
+    -> Distribuição de Palpites: DISGUST (157) | SURPRISE (115) | SAD (71) | NEUTRAL (62) | ANGER (52) | FEAR (26) | HAPPY (17)
+

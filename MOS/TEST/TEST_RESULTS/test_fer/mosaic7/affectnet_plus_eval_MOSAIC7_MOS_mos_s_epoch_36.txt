@@ -1,0 +1,27 @@
+==================================================
+ RELATÓRIO DE AVALIAÇÃO - MOSAICO (7 Emoções)
+ Modelo: MOSAIC7/MOS_mos_s_epoch_36
+==================================================
+
+-> Ignoradas globalmente (vazamento): 0
+-> Ignoradas globalmente (sem anotação): 0
+-> Falhas ao detectar Rosto: 1
+-> Erros na criação do Mosaico (corrompidas): 0
+
+--------------------------------------------------
+ RESULTADO GERAL
+--------------------------------------------------
+Acurácia Global: 31.31%
+Total Examinadas: 3500
+Total Acertos:    1096
+
+--------------------------------------------------
+ RESULTADOS POR EMOÇÃO
+--------------------------------------------------
+Emoção: ANGER      | Acurácia:  24.80% | Examinadas:  500 | Acertos:  124
+Emoção: DISGUST    | Acurácia:  57.00% | Examinadas:  500 | Acertos:  285
+Emoção: FEAR       | Acurácia:   3.80% | Examinadas:  500 | Acertos:   19
+Emoção: HAPPY      | Acurácia:  60.40% | Examinadas:  500 | Acertos:  302
+Emoção: SAD        | Acurácia:   5.00% | Examinadas:  500 | Acertos:   25
+Emoção: SURPRISE   | Acurácia:  55.40% | Examinadas:  500 | Acertos:  277
+Emoção: NEUTRAL    | Acurácia:  12.80% | Examinadas:  500 | Acertos:   64

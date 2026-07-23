@@ -1,0 +1,1 @@
+MOS-S.pth Original_Size  NME_Total: 3.6295  LE: 3.3848  RE: 3.2947  Nose: 3.9629  LM: 3.6772  RM: 3.8280

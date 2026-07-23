@@ -1,0 +1,107 @@
+============================================================
+ RELATÓRIO DE AVALIAÇÃO - MOSAICO PROGRESSIVO (7 Emoções)
+ Modelo: MOSAIC7/MOS_mos_s_epoch_24
+============================================================
+
+-> Ignoradas globalmente (vazamento): 0
+-> Ignoradas globalmente (sem anotação): 0
+
+############################################################
+ REGIME: 1 Foto (Full)
+############################################################
+Acurácia Global : 26.60%
+Total Examinadas: 3500
+Total Acertos   : 931
+Sem Rosto       : 0
+Falha de Canvas : 0
+
+Emoção: ANGER      | Acurácia: 10.00% | Examinadas:  500 | Acertos:   50
+    -> 1º Maior Palpite: SURPRISE (219) | 2º Maior Palpite: DISGUST (91)
+Emoção: DISGUST    | Acurácia: 32.20% | Examinadas:  500 | Acertos:  161
+    -> 1º Maior Palpite: SURPRISE (161) | 2º Maior Palpite: DISGUST (161)
+Emoção: FEAR       | Acurácia:  7.80% | Examinadas:  500 | Acertos:   39
+    -> 1º Maior Palpite: SURPRISE (308) | 2º Maior Palpite: DISGUST (45)
+Emoção: HAPPY      | Acurácia: 68.00% | Examinadas:  500 | Acertos:  340
+    -> 1º Maior Palpite: HAPPY (340) | 2º Maior Palpite: DISGUST (108)
+Emoção: SAD        | Acurácia:  2.00% | Examinadas:  500 | Acertos:   10
+    -> 1º Maior Palpite: SURPRISE (238) | 2º Maior Palpite: DISGUST (91)
+Emoção: SURPRISE   | Acurácia: 57.80% | Examinadas:  500 | Acertos:  289
+    -> 1º Maior Palpite: SURPRISE (289) | 2º Maior Palpite: DISGUST (79)
+Emoção: NEUTRAL    | Acurácia:  8.40% | Examinadas:  500 | Acertos:   42
+    -> 1º Maior Palpite: SURPRISE (263) | 2º Maior Palpite: DISGUST (83)
+
+
+############################################################
+ REGIME: 2 Fotos (Mosaico)
+############################################################
+Acurácia Global : 31.29%
+Total Examinadas: 3500
+Total Acertos   : 1095
+Sem Rosto       : 1
+Falha de Canvas : 0
+
+Emoção: ANGER      | Acurácia: 25.00% | Examinadas:  500 | Acertos:  125
+    -> 1º Maior Palpite: DISGUST (196) | 2º Maior Palpite: ANGER (125)
+Emoção: DISGUST    | Acurácia: 56.40% | Examinadas:  500 | Acertos:  282
+    -> 1º Maior Palpite: DISGUST (282) | 2º Maior Palpite: ANGER (87)
+Emoção: FEAR       | Acurácia:  6.80% | Examinadas:  500 | Acertos:   34
+    -> 1º Maior Palpite: SURPRISE (221) | 2º Maior Palpite: ANGER (85)
+Emoção: HAPPY      | Acurácia: 56.00% | Examinadas:  500 | Acertos:  280
+    -> 1º Maior Palpite: HAPPY (280) | 2º Maior Palpite: DISGUST (160)
+Emoção: SAD        | Acurácia:  1.60% | Examinadas:  500 | Acertos:    8
+    -> 1º Maior Palpite: DISGUST (190) | 2º Maior Palpite: NEUTRAL (97)
+Emoção: SURPRISE   | Acurácia: 47.20% | Examinadas:  500 | Acertos:  236
+    -> 1º Maior Palpite: SURPRISE (236) | 2º Maior Palpite: DISGUST (91)
+Emoção: NEUTRAL    | Acurácia: 26.00% | Examinadas:  500 | Acertos:  130
+    -> 1º Maior Palpite: DISGUST (166) | 2º Maior Palpite: NEUTRAL (130)
+
+
+############################################################
+ REGIME: 4 Fotos (Mosaico)
+############################################################
+Acurácia Global : 31.63%
+Total Examinadas: 3500
+Total Acertos   : 1107
+Sem Rosto       : 1
+Falha de Canvas : 0
+
+Emoção: ANGER      | Acurácia: 24.60% | Examinadas:  500 | Acertos:  123
+    -> 1º Maior Palpite: DISGUST (193) | 2º Maior Palpite: ANGER (123)
+Emoção: DISGUST    | Acurácia: 56.40% | Examinadas:  500 | Acertos:  282
+    -> 1º Maior Palpite: DISGUST (282) | 2º Maior Palpite: ANGER (84)
+Emoção: FEAR       | Acurácia:  8.40% | Examinadas:  500 | Acertos:   42
+    -> 1º Maior Palpite: SURPRISE (219) | 2º Maior Palpite: ANGER (80)
+Emoção: HAPPY      | Acurácia: 54.80% | Examinadas:  500 | Acertos:  274
+    -> 1º Maior Palpite: HAPPY (274) | 2º Maior Palpite: DISGUST (162)
+Emoção: SAD        | Acurácia:  2.60% | Examinadas:  500 | Acertos:   13
+    -> 1º Maior Palpite: DISGUST (196) | 2º Maior Palpite: SURPRISE (94)
+Emoção: SURPRISE   | Acurácia: 47.00% | Examinadas:  500 | Acertos:  235
+    -> 1º Maior Palpite: SURPRISE (235) | 2º Maior Palpite: DISGUST (87)
+Emoção: NEUTRAL    | Acurácia: 27.60% | Examinadas:  500 | Acertos:  138
+    -> 1º Maior Palpite: DISGUST (148) | 2º Maior Palpite: NEUTRAL (138)
+
+
+############################################################
+ REGIME: 6 a 9 Fotos (Mosaico)
+############################################################
+Acurácia Global : 33.46%
+Total Examinadas: 3500
+Total Acertos   : 1171
+Sem Rosto       : 2
+Falha de Canvas : 0
+
+Emoção: ANGER      | Acurácia: 18.40% | Examinadas:  500 | Acertos:   92
+    -> 1º Maior Palpite: DISGUST (212) | 2º Maior Palpite: ANGER (92)
+Emoção: DISGUST    | Acurácia: 54.80% | Examinadas:  500 | Acertos:  274
+    -> 1º Maior Palpite: DISGUST (274) | 2º Maior Palpite: SURPRISE (56)
+Emoção: FEAR       | Acurácia: 12.80% | Examinadas:  500 | Acertos:   64
+    -> 1º Maior Palpite: SURPRISE (183) | 2º Maior Palpite: DISGUST (104)
+Emoção: HAPPY      | Acurácia: 65.60% | Examinadas:  500 | Acertos:  328
+    -> 1º Maior Palpite: HAPPY (328) | 2º Maior Palpite: DISGUST (116)
+Emoção: SAD        | Acurácia: 19.20% | Examinadas:  500 | Acertos:   96
+    -> 1º Maior Palpite: DISGUST (169) | 2º Maior Palpite: SAD (96)
+Emoção: SURPRISE   | Acurácia: 45.00% | Examinadas:  500 | Acertos:  225
+    -> 1º Maior Palpite: SURPRISE (225) | 2º Maior Palpite: DISGUST (106)
+Emoção: NEUTRAL    | Acurácia: 18.40% | Examinadas:  500 | Acertos:   92
+    -> 1º Maior Palpite: DISGUST (147) | 2º Maior Palpite: SURPRISE (116)
+

@@ -1,0 +1,1 @@
+MOS_mos_s_latest.pth Original_Size p: 15.9016  y: 26.5887  r: 7.6252  mae: 16.7051

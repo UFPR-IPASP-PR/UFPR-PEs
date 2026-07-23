@@ -1,0 +1,16 @@
+inference:
+  trained_model: "/home/vgf24/face_rec_pep/sibgrapi2026/MOS/TEST/test_weights/MOS-M.pth"
+  network: "cfg_mos_m"
+  origin_size: true
+  long_side: 840
+  cpu: false
+  confidence_threshold: 0.55
+  top_k: 5000
+  nms_threshold: 0.4
+  keep_top_k: 750
+  vis_thres: 0.55
+  input_video: "../examples/reacoes.mp4"
+  output_video: "./results/ORIGINAL/reacoes.mp4"
+  input_image: "../examples/Greg.jpg"
+  output_image: "./results/ORIGINAL/teste.jpg"
+

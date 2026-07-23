@@ -1,0 +1,10 @@
+==================================================
+ RELATÓRIO DE AVALIAÇÃO - AFFECTNET+ (7 Emoções)
+==================================================
+
+-> Ignoradas (já vistas no treino / vazamento): 0
+-> Ignoradas (sem anotação): 0
+-> Falhas ao detectar Rosto: 0
+-> Erros de leitura (corrompidas): 0
+
+Nenhuma imagem válida foi examinada.

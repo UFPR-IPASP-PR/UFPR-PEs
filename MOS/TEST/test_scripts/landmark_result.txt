@@ -1,0 +1,9 @@
+MOS_mos_s_latest.pth 300  NME_Total: 4.1877  LE: 3.0880  RE: 2.9790  Nose: 8.3728  LM: 3.1814  RM: 3.3172
+MOS_mos_s_latest.pth 350  NME_Total: 4.2965  LE: 3.1847  RE: 3.0990  Nose: 8.3061  LM: 3.3574  RM: 3.5355
+MOS_mos_s_latest.pth 400  NME_Total: 4.4112  LE: 3.3633  RE: 3.2934  Nose: 8.1620  LM: 3.5281  RM: 3.7089
+MOS_mos_s_latest.pth 450  NME_Total: 4.5612  LE: 3.5041  RE: 3.4910  Nose: 8.2157  LM: 3.6987  RM: 3.8961
+MOS_mos_s_latest.pth 500  NME_Total: 4.7632  LE: 3.6643  RE: 3.7245  Nose: 8.4897  LM: 3.8827  RM: 4.0546
+MOS_mos_s_latest.pth 550  NME_Total: 5.0286  LE: 3.9336  RE: 4.0612  Nose: 8.7259  LM: 4.1660  RM: 4.2561
+MOS_mos_s_latest.pth 600  NME_Total: 5.0639  LE: 3.9733  RE: 4.0811  Nose: 8.7472  LM: 4.2088  RM: 4.3091
+MOS_mos_s_latest.pth 640  NME_Total: 5.2578  LE: 4.2641  RE: 4.2510  Nose: 8.8859  LM: 4.4317  RM: 4.4562
+MOS_mos_s_latest.pth 800  NME_Total: 4.8377  LE: 3.7783  RE: 3.8143  Nose: 8.4383  LM: 3.9600  RM: 4.1978

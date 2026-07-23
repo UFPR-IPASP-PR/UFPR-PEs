@@ -1,0 +1,1742 @@
+[cuda] Iniciando treinamento com cfg_mos_s...
+[INFO] OFS Desativado Manualmente: True
+[INFO] Carregando dataset primário OFFLINE a partir de: ~/face_rec_pep/sibgrapi2026/shared_face_rec_pep/MOSAIC_OFFLINE/train
+[DEBUG] Caminho recebido do YAML: ~/face_rec_pep/sibgrapi2026/shared_face_rec_pep/MOSAIC_OFFLINE/train
+[DEBUG] Caminho real expandido: /home/vgf24/face_rec_pep/sibgrapi2026/shared_face_rec_pep/MOSAIC_OFFLINE/train
+[DEBUG] Foram encontrados 130988 arquivos .txt
+[Dataset Offline] Mapeamento concluído: 130988 mosaicos encontrados.
+[DEBUG] Caminho recebido do YAML: ~/face_rec_pep/sibgrapi2026/shared_face_rec_pep/MOSAIC_OFFLINE/validation
+[DEBUG] Caminho real expandido: /home/vgf24/face_rec_pep/sibgrapi2026/shared_face_rec_pep/MOSAIC_OFFLINE/validation
+[DEBUG] Foram encontrados 16376 arquivos .txt
+[Dataset Offline] Mapeamento concluído: 16376 mosaicos encontrados.
+[INFO] Dataset de VALIDAÇÃO carregado a partir de: ~/face_rec_pep/sibgrapi2026/shared_face_rec_pep/MOSAIC_OFFLINE/validation
+mos_s
+Carregando pesos base de: /home/vgf24/face_rec_pep/sibgrapi2026/MOS/MODELS_SRC/MOSAIC/weights/MOSAIC4/MOS_mos_s_epoch_105.pth
+A rede herdou os pesos base.
+Backbone e FPN congelados
+Epoch [1/250] | Batch [0/2046] | LR: 0.001000 | Loss: 4.7127 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [50/2046] | LR: 0.001000 | Loss: 2.3024 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.7631 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.7493 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5468 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7258 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6602 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6511 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.9048 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.5653 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7977 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5778 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.6887 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.7675 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.3870 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7055 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.6893 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.4802 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.7810 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6051 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5872 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 2.0099 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.8432 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.4681 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.8858 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6581 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5474 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6994 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.5637 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6452 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.8990 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6968 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.6362 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.7048 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.7712 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6973 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5757 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5904 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6089 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.7729 | OFS Ratio: DESATIVADO
+Epoch [1/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5752 | OFS Ratio: DESATIVADO
+
+--- Epoch 1/250 Treino Concluído em 2721.0s ---
+    Train Avg Loss: 1.7004 | Cls: 0.2870 | Box: 0.0724 | Ldm: 0.2640 | Pose: 5.8499 | FER: 1.4160
+[VALIDAÇÃO] Avaliando época 1 com o conjunto de validação...
+    Val Avg Loss: 1.4699
+
+Epoch [2/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.5831 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [50/2046] | LR: 0.001000 | Loss: 2.1028 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.7547 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5483 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.4158 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.8696 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6138 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6924 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6359 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.8784 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6062 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.7080 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5532 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5536 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.4335 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.5516 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5648 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.6415 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5442 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.4679 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7133 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.3672 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6593 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.4741 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.7406 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6319 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.7243 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.7972 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6506 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.4970 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.6974 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.7350 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7550 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.7283 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5966 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5888 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6017 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5058 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7065 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6231 | OFS Ratio: DESATIVADO
+Epoch [2/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.7614 | OFS Ratio: DESATIVADO
+
+--- Epoch 2/250 Treino Concluído em 2830.9s ---
+    Train Avg Loss: 1.6466 | Cls: 0.2870 | Box: 0.0724 | Ldm: 0.2636 | Pose: 5.8498 | FER: 1.4156
+[VALIDAÇÃO] Avaliando época 2 com o conjunto de validação...
+    Val Avg Loss: 1.4762
+
+Epoch [3/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.7032 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6451 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.7084 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.4007 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6154 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5976 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.8446 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6410 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.4042 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6263 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7039 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.7619 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.6523 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5758 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5460 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.5656 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.4846 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5128 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.8109 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6345 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.8835 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7775 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.7734 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.6400 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.7808 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6497 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5807 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5706 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6533 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6307 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5645 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5752 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5304 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5017 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5160 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.8831 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.3919 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6186 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.5852 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6058 | OFS Ratio: DESATIVADO
+Epoch [3/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6502 | OFS Ratio: DESATIVADO
+
+--- Epoch 3/250 Treino Concluído em 2819.8s ---
+    Train Avg Loss: 1.6499 | Cls: 0.2871 | Box: 0.0725 | Ldm: 0.2649 | Pose: 5.8489 | FER: 1.4147
+[VALIDAÇÃO] Avaliando época 3 com o conjunto de validação...
+    Val Avg Loss: 1.4592
+
+Checkpoint completo salvo para a época 3: ./weights/MOSAIC6/MOS_mos_s_epoch_3.pth
+
+Epoch [4/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.8172 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.4991 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.9080 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5284 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.8192 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5145 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5789 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.7053 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6129 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.7198 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7173 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.8896 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5409 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5560 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5652 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.8791 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.9178 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.6118 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.4638 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.8396 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7738 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7463 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6726 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.9022 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.8992 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7257 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6008 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.7930 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.4853 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5544 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.6654 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.7914 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5968 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5892 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.7533 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6855 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6294 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6157 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7548 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.5133 | OFS Ratio: DESATIVADO
+Epoch [4/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.8389 | OFS Ratio: DESATIVADO
+
+--- Epoch 4/250 Treino Concluído em 2832.7s ---
+    Train Avg Loss: 1.6465 | Cls: 0.2869 | Box: 0.0724 | Ldm: 0.2639 | Pose: 5.8451 | FER: 1.4144
+[VALIDAÇÃO] Avaliando época 4 com o conjunto de validação...
+    Val Avg Loss: 1.4494
+
+Epoch [5/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.7733 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [50/2046] | LR: 0.001000 | Loss: 2.0065 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.7036 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.7390 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5174 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7424 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5922 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6026 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.4708 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6533 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5760 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.7202 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.7805 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5942 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5008 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6318 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5214 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.8496 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.8648 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6702 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.8735 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6794 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5312 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5849 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 2.1307 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7441 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.7516 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.4945 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6277 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.7991 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.6871 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.7542 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5213 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6235 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.6696 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5147 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.8141 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6540 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.5870 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.7290 | OFS Ratio: DESATIVADO
+Epoch [5/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5722 | OFS Ratio: DESATIVADO
+
+--- Epoch 5/250 Treino Concluído em 2831.9s ---
+    Train Avg Loss: 1.6495 | Cls: 0.2872 | Box: 0.0725 | Ldm: 0.2650 | Pose: 5.8448 | FER: 1.4143
+[VALIDAÇÃO] Avaliando época 5 com o conjunto de validação...
+    Val Avg Loss: 1.4446
+
+Epoch [6/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.7248 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6335 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6135 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5641 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6020 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7381 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.7512 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.7070 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6691 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.4933 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7093 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6225 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.4596 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6364 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.8566 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.4954 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.4455 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.6169 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.7716 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6506 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6149 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5955 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6429 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5847 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5201 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6489 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.8711 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6906 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6933 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5795 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.4909 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5428 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7508 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5231 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.7235 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.7595 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6227 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.4321 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.5893 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.7317 | OFS Ratio: DESATIVADO
+Epoch [6/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6751 | OFS Ratio: DESATIVADO
+
+--- Epoch 6/250 Treino Concluído em 2830.8s ---
+    Train Avg Loss: 1.6469 | Cls: 0.2871 | Box: 0.0724 | Ldm: 0.2642 | Pose: 5.8438 | FER: 1.4136
+[VALIDAÇÃO] Avaliando época 6 com o conjunto de validação...
+    Val Avg Loss: 1.4472
+
+Checkpoint completo salvo para a época 6: ./weights/MOSAIC6/MOS_mos_s_epoch_6.pth
+
+Epoch [7/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6184 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6285 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.5666 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5262 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5346 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6740 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6583 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5763 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5295 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6347 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7753 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6381 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.7603 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5707 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.6004 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.5281 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.6427 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5608 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.7218 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5504 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6482 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5278 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.7099 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.4942 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6023 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7087 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.4918 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 2.2383 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.7664 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6675 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.3670 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.4194 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7679 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6527 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.6317 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5261 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5851 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5233 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7332 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6369 | OFS Ratio: DESATIVADO
+Epoch [7/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5890 | OFS Ratio: DESATIVADO
+
+--- Epoch 7/250 Treino Concluído em 2823.7s ---
+    Train Avg Loss: 1.6455 | Cls: 0.2867 | Box: 0.0724 | Ldm: 0.2639 | Pose: 5.8417 | FER: 1.4132
+[VALIDAÇÃO] Avaliando época 7 com o conjunto de validação...
+    Val Avg Loss: 1.4425
+
+Epoch [8/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6103 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5566 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6929 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5287 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.4410 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.8305 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6791 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5869 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.4609 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.3916 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5669 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5270 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.4292 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.7607 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.7566 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7119 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.7619 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.7628 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.4018 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5836 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6515 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5962 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6840 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5353 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.7354 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7073 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6719 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5605 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.5441 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6456 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.8453 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.4858 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5311 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5334 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5739 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6340 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.9067 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6893 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.5500 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6161 | OFS Ratio: DESATIVADO
+Epoch [8/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.7459 | OFS Ratio: DESATIVADO
+
+--- Epoch 8/250 Treino Concluído em 2818.0s ---
+    Train Avg Loss: 1.6453 | Cls: 0.2869 | Box: 0.0724 | Ldm: 0.2640 | Pose: 5.8400 | FER: 1.4126
+[VALIDAÇÃO] Avaliando época 8 com o conjunto de validação...
+    Val Avg Loss: 1.4664
+
+Epoch [9/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.5601 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6812 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.7120 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.7368 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5553 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5977 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5637 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6355 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5389 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.4690 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.3221 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.7326 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.6848 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.7551 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.7542 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6138 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.4615 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.8698 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.6309 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6748 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6588 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6827 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.4120 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5269 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5891 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6934 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5942 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.7871 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.8820 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.7401 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.6669 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.8308 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.6423 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6861 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.6221 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5222 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6267 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.4895 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 2.0568 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6936 | OFS Ratio: DESATIVADO
+Epoch [9/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5881 | OFS Ratio: DESATIVADO
+
+--- Epoch 9/250 Treino Concluído em 2825.0s ---
+    Train Avg Loss: 1.6430 | Cls: 0.2866 | Box: 0.0723 | Ldm: 0.2635 | Pose: 5.8396 | FER: 1.4117
+[VALIDAÇÃO] Avaliando época 9 com o conjunto de validação...
+    Val Avg Loss: 1.4695
+
+Checkpoint completo salvo para a época 9: ./weights/MOSAIC6/MOS_mos_s_epoch_9.pth
+
+Epoch [10/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.5878 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5570 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.8041 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.7865 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5259 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.4518 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.3837 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5236 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5679 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.4983 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.4587 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6033 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.8626 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6811 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5110 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7418 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.9778 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.8444 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.6074 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6169 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6589 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.8811 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.8721 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5804 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6763 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.5532 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.7195 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6471 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6914 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6675 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.6978 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.7343 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.6155 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5007 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5373 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.7055 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5426 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6756 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.5838 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.5366 | OFS Ratio: DESATIVADO
+Epoch [10/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6590 | OFS Ratio: DESATIVADO
+
+--- Epoch 10/250 Treino Concluído em 2821.5s ---
+    Train Avg Loss: 1.6439 | Cls: 0.2863 | Box: 0.0723 | Ldm: 0.2645 | Pose: 5.8390 | FER: 1.4117
+[VALIDAÇÃO] Avaliando época 10 com o conjunto de validação...
+    Val Avg Loss: 1.4520
+
+Epoch [11/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6994 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5519 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.9586 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.9073 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6531 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.4692 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5696 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.8898 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6544 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6822 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6850 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5979 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.9078 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.7105 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.8414 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6011 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5442 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.6928 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5957 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.7390 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7322 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.8522 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5008 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5334 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.7328 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.5470 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6078 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.8292 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.7829 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6108 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.7130 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6934 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5314 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.3456 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.4574 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5618 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.7920 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5040 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.5761 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6750 | OFS Ratio: DESATIVADO
+Epoch [11/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.7288 | OFS Ratio: DESATIVADO
+
+--- Epoch 11/250 Treino Concluído em 2826.6s ---
+    Train Avg Loss: 1.6412 | Cls: 0.2865 | Box: 0.0722 | Ldm: 0.2631 | Pose: 5.8387 | FER: 1.4113
+[VALIDAÇÃO] Avaliando época 11 com o conjunto de validação...
+    Val Avg Loss: 1.4572
+
+Epoch [12/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.8452 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.4948 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.7482 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.6205 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5432 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5222 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5875 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5453 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.3801 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6635 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7351 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5685 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.8045 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5471 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.6537 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7095 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.8559 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5817 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5576 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.4922 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6899 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.4966 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5125 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.6213 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.8180 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6397 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.8805 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5165 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6337 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5817 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.6449 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5069 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7058 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5814 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.7463 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6572 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5347 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.4277 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6343 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.8026 | OFS Ratio: DESATIVADO
+Epoch [12/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5666 | OFS Ratio: DESATIVADO
+
+--- Epoch 12/250 Treino Concluído em 2816.5s ---
+    Train Avg Loss: 1.6400 | Cls: 0.2867 | Box: 0.0721 | Ldm: 0.2629 | Pose: 5.8365 | FER: 1.4107
+[VALIDAÇÃO] Avaliando época 12 com o conjunto de validação...
+    Val Avg Loss: 1.4585
+
+Checkpoint completo salvo para a época 12: ./weights/MOSAIC6/MOS_mos_s_epoch_12.pth
+
+Epoch [13/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6612 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5538 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.4758 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.4091 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6964 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7395 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6720 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5619 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.7284 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6718 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6682 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5422 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.8586 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6493 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5477 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6737 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.4112 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.7106 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.4601 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5841 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5415 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7515 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6581 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.6009 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.9970 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7768 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6050 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5488 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.4151 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.4809 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.7722 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5074 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.6051 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5657 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 2.0809 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.7334 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6608 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.8876 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7986 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.7414 | OFS Ratio: DESATIVADO
+Epoch [13/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6247 | OFS Ratio: DESATIVADO
+
+--- Epoch 13/250 Treino Concluído em 2771.3s ---
+    Train Avg Loss: 1.6399 | Cls: 0.2865 | Box: 0.0723 | Ldm: 0.2624 | Pose: 5.8361 | FER: 1.4106
+[VALIDAÇÃO] Avaliando época 13 com o conjunto de validação...
+    Val Avg Loss: 1.4501
+
+Epoch [14/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6154 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.4644 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.8010 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.7741 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.7241 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5681 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5150 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.9642 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6039 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.8364 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6995 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5901 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.9374 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6101 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.6000 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.4458 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.6181 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.7790 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5918 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.7537 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7660 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5164 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.4718 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.9621 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.9403 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7936 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6718 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5277 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.5523 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5405 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5988 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6454 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.4512 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6586 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.4041 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.7431 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5913 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6318 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7014 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.5376 | OFS Ratio: DESATIVADO
+Epoch [14/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5338 | OFS Ratio: DESATIVADO
+
+--- Epoch 14/250 Treino Concluído em 2775.8s ---
+    Train Avg Loss: 1.6410 | Cls: 0.2862 | Box: 0.0723 | Ldm: 0.2634 | Pose: 5.8359 | FER: 1.4105
+[VALIDAÇÃO] Avaliando época 14 com o conjunto de validação...
+    Val Avg Loss: 1.4419
+
+Epoch [15/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6144 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5046 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6523 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5683 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6161 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7232 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.4402 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5567 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.7075 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.7394 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.4971 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.8664 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.7431 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6793 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.6168 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7054 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5345 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.6070 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5749 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6684 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5677 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5487 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5093 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.7597 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5313 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.4936 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.4995 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6390 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6033 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.4972 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.7405 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.3862 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.6044 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.4847 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.7662 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5272 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.8343 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5628 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6883 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6599 | OFS Ratio: DESATIVADO
+Epoch [15/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6318 | OFS Ratio: DESATIVADO
+
+--- Epoch 15/250 Treino Concluído em 2774.8s ---
+    Train Avg Loss: 1.6420 | Cls: 0.2864 | Box: 0.0723 | Ldm: 0.2639 | Pose: 5.8357 | FER: 1.4088
+[VALIDAÇÃO] Avaliando época 15 com o conjunto de validação...
+    Val Avg Loss: 1.4454
+
+Checkpoint completo salvo para a época 15: ./weights/MOSAIC6/MOS_mos_s_epoch_15.pth
+
+Epoch [16/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.8768 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5334 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.5734 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5807 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6419 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6101 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.4738 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6398 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5756 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.4531 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6004 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.7400 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.8112 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.8716 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.4988 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.5014 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.8902 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.8760 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.7377 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.4358 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7494 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5989 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.7905 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.4900 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5900 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6227 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6379 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6036 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6019 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5608 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.8783 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.4149 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.8715 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6566 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.8363 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5239 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.7550 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5336 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6606 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.7112 | OFS Ratio: DESATIVADO
+Epoch [16/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.7386 | OFS Ratio: DESATIVADO
+
+--- Epoch 16/250 Treino Concluído em 2774.5s ---
+    Train Avg Loss: 1.6381 | Cls: 0.2860 | Box: 0.0722 | Ldm: 0.2626 | Pose: 5.8352 | FER: 1.4089
+[VALIDAÇÃO] Avaliando época 16 com o conjunto de validação...
+    Val Avg Loss: 1.4704
+
+Epoch [17/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.5616 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5854 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.5829 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5569 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5314 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5309 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5479 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6137 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6025 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6358 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7748 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5367 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [600/2046] | LR: 0.001000 | Loss: 2.1460 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5440 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.8275 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6404 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5068 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5141 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.7915 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.7579 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6506 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.9282 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5814 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.7205 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5521 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.5550 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6540 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.9154 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.5972 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5614 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5461 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.8609 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.8558 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5028 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.7584 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.9308 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.8668 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7178 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.8481 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6651 | OFS Ratio: DESATIVADO
+Epoch [17/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5659 | OFS Ratio: DESATIVADO
+
+--- Epoch 17/250 Treino Concluído em 2773.7s ---
+    Train Avg Loss: 1.6408 | Cls: 0.2862 | Box: 0.0723 | Ldm: 0.2635 | Pose: 5.8343 | FER: 1.4084
+[VALIDAÇÃO] Avaliando época 17 com o conjunto de validação...
+    Val Avg Loss: 1.4408
+
+Epoch [18/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.7481 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6895 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.4778 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.6746 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.8971 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5469 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6086 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.8800 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.8038 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6720 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7361 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.7939 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.6559 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6455 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.4307 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6555 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.7320 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.4765 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.3832 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5848 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.4827 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7798 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5582 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.6137 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.8292 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7122 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.9531 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.7204 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.5153 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5086 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.8223 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.7167 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.2918 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.7524 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.4929 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.4354 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6639 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7680 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.8377 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.4959 | OFS Ratio: DESATIVADO
+Epoch [18/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6236 | OFS Ratio: DESATIVADO
+
+--- Epoch 18/250 Treino Concluído em 2775.7s ---
+    Train Avg Loss: 1.6379 | Cls: 0.2860 | Box: 0.0721 | Ldm: 0.2632 | Pose: 5.8337 | FER: 1.4076
+[VALIDAÇÃO] Avaliando época 18 com o conjunto de validação...
+    Val Avg Loss: 1.4758
+
+Checkpoint completo salvo para a época 18: ./weights/MOSAIC6/MOS_mos_s_epoch_18.pth
+
+Epoch [19/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.5586 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5386 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6566 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.6506 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6867 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.8799 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.7169 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.8325 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5925 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.5983 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6176 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5968 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.9041 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5673 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5224 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6586 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.3156 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.8591 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.7167 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6995 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5119 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7273 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6409 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.4719 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.7639 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6413 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5462 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5981 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6514 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6347 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.7477 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.4540 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.3677 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5393 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5687 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6698 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.9999 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7589 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7874 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6851 | OFS Ratio: DESATIVADO
+Epoch [19/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.7550 | OFS Ratio: DESATIVADO
+
+--- Epoch 19/250 Treino Concluído em 2774.7s ---
+    Train Avg Loss: 1.6391 | Cls: 0.2860 | Box: 0.0722 | Ldm: 0.2635 | Pose: 5.8333 | FER: 1.4077
+[VALIDAÇÃO] Avaliando época 19 com o conjunto de validação...
+    Val Avg Loss: 1.4422
+
+Epoch [20/250] | Batch [0/2046] | LR: 0.001000 | Loss: 2.0324 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6520 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6870 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5967 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5338 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6196 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5794 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.4569 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5402 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.7199 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6229 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5921 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5885 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6198 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.6271 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6054 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.4651 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.4634 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5957 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5643 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5134 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7897 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6204 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5887 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6175 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.9268 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5471 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6160 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.5162 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.7938 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5114 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6757 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.6158 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6961 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.4403 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6165 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5897 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6914 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.9312 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.5508 | OFS Ratio: DESATIVADO
+Epoch [20/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.3752 | OFS Ratio: DESATIVADO
+
+--- Epoch 20/250 Treino Concluído em 2767.8s ---
+    Train Avg Loss: 1.6362 | Cls: 0.2862 | Box: 0.0721 | Ldm: 0.2623 | Pose: 5.8328 | FER: 1.4075
+[VALIDAÇÃO] Avaliando época 20 com o conjunto de validação...
+    Val Avg Loss: 1.4657
+
+Epoch [21/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.5519 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.8674 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6604 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.7260 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6755 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5255 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.7056 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5212 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6678 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.8070 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5454 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.4970 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.7153 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.4816 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.4800 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6466 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5539 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.8125 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.4992 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6494 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7238 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.4574 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.8027 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.7035 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6640 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.4351 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6232 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5024 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6248 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6362 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5716 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5406 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7119 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5847 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.9279 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6752 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.7524 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6133 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6829 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.4044 | OFS Ratio: DESATIVADO
+Epoch [21/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6851 | OFS Ratio: DESATIVADO
+
+--- Epoch 21/250 Treino Concluído em 2772.3s ---
+    Train Avg Loss: 1.6376 | Cls: 0.2860 | Box: 0.0722 | Ldm: 0.2630 | Pose: 5.8330 | FER: 1.4063
+[VALIDAÇÃO] Avaliando época 21 com o conjunto de validação...
+    Val Avg Loss: 1.4537
+
+Checkpoint completo salvo para a época 21: ./weights/MOSAIC6/MOS_mos_s_epoch_21.pth
+
+Epoch [22/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.7231 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5485 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6857 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.7828 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6033 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.8132 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.4635 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5312 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6611 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.5804 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5071 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6353 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5209 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5295 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5425 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.4212 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [800/2046] | LR: 0.001000 | Loss: 2.0588 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.7896 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.7870 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.4027 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7820 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7252 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.9009 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.7287 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6731 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7561 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.7997 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5434 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.7883 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5983 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5353 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6409 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5580 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5355 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.7490 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6870 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6683 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7813 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6885 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.5467 | OFS Ratio: DESATIVADO
+Epoch [22/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5845 | OFS Ratio: DESATIVADO
+
+--- Epoch 22/250 Treino Concluído em 2765.7s ---
+    Train Avg Loss: 1.6348 | Cls: 0.2859 | Box: 0.0721 | Ldm: 0.2621 | Pose: 5.8317 | FER: 1.4063
+[VALIDAÇÃO] Avaliando época 22 com o conjunto de validação...
+    Val Avg Loss: 1.4599
+
+Epoch [23/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.5819 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5820 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.5328 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5996 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5150 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6320 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.4687 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.4606 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5527 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.5229 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5478 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.4330 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5638 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.3138 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.8109 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.4869 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.6483 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5909 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.4430 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.7117 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5570 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5880 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.8180 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.6341 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.7595 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.4783 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.7213 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.8035 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6535 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.7264 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5944 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6750 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5348 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5189 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5968 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5471 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6882 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7890 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7979 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.3581 | OFS Ratio: DESATIVADO
+Epoch [23/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5197 | OFS Ratio: DESATIVADO
+
+--- Epoch 23/250 Treino Concluído em 2758.3s ---
+    Train Avg Loss: 1.6347 | Cls: 0.2861 | Box: 0.0720 | Ldm: 0.2623 | Pose: 5.8319 | FER: 1.4057
+[VALIDAÇÃO] Avaliando época 23 com o conjunto de validação...
+    Val Avg Loss: 1.4638
+
+Epoch [24/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.7488 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.4499 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.5170 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.6154 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5520 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6814 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.7566 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6122 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [400/2046] | LR: 0.001000 | Loss: 2.1530 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6493 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6022 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6835 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5942 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.4762 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.7008 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7583 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.6399 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [850/2046] | LR: 0.001000 | Loss: 4.0948 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5939 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.4826 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5802 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6865 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6369 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5179 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6191 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6209 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.6183 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6474 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6707 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.7870 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.7492 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6031 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5810 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6773 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.6729 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5548 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5161 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7834 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.4686 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6149 | OFS Ratio: DESATIVADO
+Epoch [24/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.7209 | OFS Ratio: DESATIVADO
+
+--- Epoch 24/250 Treino Concluído em 2752.7s ---
+    Train Avg Loss: 1.6369 | Cls: 0.2860 | Box: 0.0721 | Ldm: 0.2633 | Pose: 5.8319 | FER: 1.4059
+[VALIDAÇÃO] Avaliando época 24 com o conjunto de validação...
+    Val Avg Loss: 1.4376
+
+Checkpoint completo salvo para a época 24: ./weights/MOSAIC6/MOS_mos_s_epoch_24.pth
+
+Epoch [25/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6027 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6301 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6120 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5654 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.7500 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.3930 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6510 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.8311 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5677 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.5813 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5954 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6620 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.4618 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6710 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.4086 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7303 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.7757 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.8312 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5873 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6422 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.4722 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6194 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6686 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.6602 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6947 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.8999 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5859 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6210 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6227 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.8829 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.7015 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5723 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.8180 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5260 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.6769 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.7923 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6518 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5639 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.5560 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6127 | OFS Ratio: DESATIVADO
+Epoch [25/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5702 | OFS Ratio: DESATIVADO
+
+--- Epoch 25/250 Treino Concluído em 2806.4s ---
+    Train Avg Loss: 1.6354 | Cls: 0.2858 | Box: 0.0720 | Ldm: 0.2631 | Pose: 5.8313 | FER: 1.4052
+[VALIDAÇÃO] Avaliando época 25 com o conjunto de validação...
+    Val Avg Loss: 1.4403
+
+Epoch [26/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.7057 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.9998 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.5220 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.6894 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.4739 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7020 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5430 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.8412 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5445 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.8477 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6774 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5312 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.6545 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.4756 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5373 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.5473 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5309 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.7340 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5478 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.8499 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.4220 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5580 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5807 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.7001 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5634 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7471 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5014 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.4934 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.7591 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6044 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.4500 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.8043 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 3.5085 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5382 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5859 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.4329 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5491 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.3520 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 2.1294 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.7360 | OFS Ratio: DESATIVADO
+Epoch [26/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5774 | OFS Ratio: DESATIVADO
+
+--- Epoch 26/250 Treino Concluído em 2807.6s ---
+    Train Avg Loss: 1.6363 | Cls: 0.2860 | Box: 0.0720 | Ldm: 0.2635 | Pose: 5.8317 | FER: 1.4046
+[VALIDAÇÃO] Avaliando época 26 com o conjunto de validação...
+    Val Avg Loss: 1.4485
+
+Epoch [27/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.4433 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6708 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6580 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.6406 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.7112 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7010 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.7340 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.7033 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6239 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6200 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6823 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5687 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.7753 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.9163 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.6716 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7734 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5799 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [850/2046] | LR: 0.001000 | Loss: 3.3022 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.3790 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6210 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7161 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6969 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6909 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.7002 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.7038 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.7531 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.4742 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.7442 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.7685 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.4830 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.3977 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.4586 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.6217 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.4112 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.8040 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.8616 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.7468 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.8024 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7368 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.5385 | OFS Ratio: DESATIVADO
+Epoch [27/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.8004 | OFS Ratio: DESATIVADO
+
+--- Epoch 27/250 Treino Concluído em 2809.6s ---
+    Train Avg Loss: 1.6347 | Cls: 0.2858 | Box: 0.0719 | Ldm: 0.2632 | Pose: 5.8306 | FER: 1.4047
+[VALIDAÇÃO] Avaliando época 27 com o conjunto de validação...
+    Val Avg Loss: 1.4537
+
+Checkpoint completo salvo para a época 27: ./weights/MOSAIC6/MOS_mos_s_epoch_27.pth
+
+Epoch [28/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.9853 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.4796 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6110 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5741 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.7922 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6957 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.7689 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.7614 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5191 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.7866 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7003 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6638 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5429 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.4568 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5321 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6893 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.7724 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5804 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.6335 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5546 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6121 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7435 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5169 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.6477 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6535 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6425 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 3.5238 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.7353 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.8548 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5687 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.8618 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.7088 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7725 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.7966 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 2.1272 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6868 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6964 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6606 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6367 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.5636 | OFS Ratio: DESATIVADO
+Epoch [28/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5652 | OFS Ratio: DESATIVADO
+
+--- Epoch 28/250 Treino Concluído em 2796.8s ---
+    Train Avg Loss: 1.6332 | Cls: 0.2854 | Box: 0.0720 | Ldm: 0.2626 | Pose: 5.8301 | FER: 1.4034
+[VALIDAÇÃO] Avaliando época 28 com o conjunto de validação...
+    Val Avg Loss: 1.4476
+
+Epoch [29/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6417 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.4638 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6512 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5577 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5615 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7341 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6610 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5959 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.7336 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.5833 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.8266 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.4595 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5186 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5301 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5747 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6216 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5012 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [850/2046] | LR: 0.001000 | Loss: 2.0151 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.6258 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6754 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7235 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6035 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.7386 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.7560 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5079 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.9031 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.4339 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5867 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.7741 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.3945 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5026 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5610 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.4446 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6579 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.6070 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5163 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6086 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7118 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7682 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6871 | OFS Ratio: DESATIVADO
+Epoch [29/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6285 | OFS Ratio: DESATIVADO
+
+--- Epoch 29/250 Treino Concluído em 2780.6s ---
+    Train Avg Loss: 1.6317 | Cls: 0.2855 | Box: 0.0719 | Ldm: 0.2620 | Pose: 5.8313 | FER: 1.4035
+[VALIDAÇÃO] Avaliando época 29 com o conjunto de validação...
+    Val Avg Loss: 1.4606
+
+Epoch [30/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.9043 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [50/2046] | LR: 0.001000 | Loss: 2.1014 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.5479 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.4871 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5189 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6430 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.4664 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6980 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5836 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.7232 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.6963 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6164 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5943 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6671 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.9049 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.5645 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5769 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5822 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.7230 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.8207 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5817 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6970 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5139 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 2.2206 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.4747 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6567 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 2.0260 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.4067 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.3816 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5336 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5391 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5810 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7228 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.4826 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5543 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5942 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6703 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6884 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6056 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6575 | OFS Ratio: DESATIVADO
+Epoch [30/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.7833 | OFS Ratio: DESATIVADO
+
+--- Epoch 30/250 Treino Concluído em 2788.1s ---
+    Train Avg Loss: 1.6330 | Cls: 0.2858 | Box: 0.0721 | Ldm: 0.2622 | Pose: 5.8298 | FER: 1.4023
+[VALIDAÇÃO] Avaliando época 30 com o conjunto de validação...
+    Val Avg Loss: 1.4332
+
+Checkpoint completo salvo para a época 30: ./weights/MOSAIC6/MOS_mos_s_epoch_30.pth
+
+Epoch [31/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.4977 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5677 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.7093 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.8099 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5389 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6020 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6520 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.4094 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5468 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.4996 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.4895 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6843 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.6508 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.7777 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.7452 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.5588 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.7552 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.6782 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5631 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.6182 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.7622 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5145 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.4908 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.7701 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6036 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6631 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5895 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6717 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6585 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 2.0585 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5198 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5405 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7828 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.7472 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.6401 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 2.0354 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.8631 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5104 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6856 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.3281 | OFS Ratio: DESATIVADO
+Epoch [31/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.6177 | OFS Ratio: DESATIVADO
+
+--- Epoch 31/250 Treino Concluído em 2870.9s ---
+    Train Avg Loss: 1.6329 | Cls: 0.2856 | Box: 0.0719 | Ldm: 0.2626 | Pose: 5.8305 | FER: 1.4027
+[VALIDAÇÃO] Avaliando época 31 com o conjunto de validação...
+    Val Avg Loss: 1.4586
+
+Epoch [32/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6111 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6755 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.8012 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5848 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6794 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.7040 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.6883 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.7639 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6048 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.6500 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.8702 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.6680 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.4489 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5707 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5739 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6222 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.8653 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5288 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.6728 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5682 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5022 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6838 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5742 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.4558 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.8368 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.5510 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.4150 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.7234 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.7222 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.6816 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.8102 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.8221 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.4248 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.6406 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5852 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6483 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6130 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7973 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.4784 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.6769 | OFS Ratio: DESATIVADO
+Epoch [32/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.7919 | OFS Ratio: DESATIVADO
+
+--- Epoch 32/250 Treino Concluído em 2884.2s ---
+    Train Avg Loss: 1.6331 | Cls: 0.2856 | Box: 0.0720 | Ldm: 0.2627 | Pose: 5.8292 | FER: 1.4023
+[VALIDAÇÃO] Avaliando época 32 com o conjunto de validação...
+    Val Avg Loss: 1.4262
+
+Epoch [33/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6701 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6310 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.8454 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5545 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5133 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5820 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.7109 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.6943 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.7343 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.9342 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5923 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5905 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5954 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.6890 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.4129 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.5822 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.5929 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5411 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.9369 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.7041 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5407 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7619 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.5540 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.6047 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.6473 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.5167 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.4725 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6238 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.6142 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.3598 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5711 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.5920 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5286 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.5892 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.8478 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6164 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.5164 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6951 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6258 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.4091 | OFS Ratio: DESATIVADO
+Epoch [33/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5559 | OFS Ratio: DESATIVADO
+
+--- Epoch 33/250 Treino Concluído em 2848.0s ---
+    Train Avg Loss: 1.6313 | Cls: 0.2855 | Box: 0.0719 | Ldm: 0.2623 | Pose: 5.8288 | FER: 1.4013
+[VALIDAÇÃO] Avaliando época 33 com o conjunto de validação...
+    Val Avg Loss: 1.4290
+
+Checkpoint completo salvo para a época 33: ./weights/MOSAIC6/MOS_mos_s_epoch_33.pth
+
+Epoch [34/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.6296 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.6742 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.6008 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5984 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.5046 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.5295 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5056 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.8001 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.5957 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.7168 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.7957 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.5334 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.6271 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5171 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.5188 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.6235 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.6531 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.5464 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.4650 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5399 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5247 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.6548 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.7551 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.8659 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5966 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.8287 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5695 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6176 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.8088 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.4790 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.5869 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.7908 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.7128 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.4756 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.6146 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6123 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6672 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.5925 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7184 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.8559 | OFS Ratio: DESATIVADO
+Epoch [34/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.4499 | OFS Ratio: DESATIVADO
+
+--- Epoch 34/250 Treino Concluído em 2885.9s ---
+    Train Avg Loss: 1.6327 | Cls: 0.2856 | Box: 0.0720 | Ldm: 0.2626 | Pose: 5.8285 | FER: 1.4018
+[VALIDAÇÃO] Avaliando época 34 com o conjunto de validação...
+    Val Avg Loss: 1.4363
+
+Epoch [35/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.3698 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.8078 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.5281 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5013 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6482 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.8237 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.7798 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.4038 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.4722 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.4520 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5713 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.4505 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.8391 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.4626 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.7424 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.7783 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.7565 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.6038 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.5251 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.5000 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.5855 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.5499 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.6958 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5430 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5451 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.5682 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5682 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.6965 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.5876 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.7772 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.8023 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6635 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.4705 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.8895 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.7179 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.6241 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.6328 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.7682 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.7444 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.7895 | OFS Ratio: DESATIVADO
+Epoch [35/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.5556 | OFS Ratio: DESATIVADO
+
+--- Epoch 35/250 Treino Concluído em 2863.7s ---
+    Train Avg Loss: 1.6303 | Cls: 0.2854 | Box: 0.0718 | Ldm: 0.2621 | Pose: 5.8289 | FER: 1.4013
+[VALIDAÇÃO] Avaliando época 35 com o conjunto de validação...
+    Val Avg Loss: 1.4263
+
+Epoch [36/250] | Batch [0/2046] | LR: 0.001000 | Loss: 1.9921 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [50/2046] | LR: 0.001000 | Loss: 1.5012 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [100/2046] | LR: 0.001000 | Loss: 1.8896 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [150/2046] | LR: 0.001000 | Loss: 1.5775 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [200/2046] | LR: 0.001000 | Loss: 1.6089 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [250/2046] | LR: 0.001000 | Loss: 1.6599 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [300/2046] | LR: 0.001000 | Loss: 1.5519 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [350/2046] | LR: 0.001000 | Loss: 1.5132 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [400/2046] | LR: 0.001000 | Loss: 1.6480 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [450/2046] | LR: 0.001000 | Loss: 1.5621 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [500/2046] | LR: 0.001000 | Loss: 1.5090 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [550/2046] | LR: 0.001000 | Loss: 1.8710 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [600/2046] | LR: 0.001000 | Loss: 1.5763 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [650/2046] | LR: 0.001000 | Loss: 1.5936 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [700/2046] | LR: 0.001000 | Loss: 1.6036 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [750/2046] | LR: 0.001000 | Loss: 1.8234 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [800/2046] | LR: 0.001000 | Loss: 1.6319 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [850/2046] | LR: 0.001000 | Loss: 1.8189 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [900/2046] | LR: 0.001000 | Loss: 1.6091 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [950/2046] | LR: 0.001000 | Loss: 1.4464 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1000/2046] | LR: 0.001000 | Loss: 1.6617 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1050/2046] | LR: 0.001000 | Loss: 1.7173 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1100/2046] | LR: 0.001000 | Loss: 1.7765 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1150/2046] | LR: 0.001000 | Loss: 1.5364 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1200/2046] | LR: 0.001000 | Loss: 1.5931 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1250/2046] | LR: 0.001000 | Loss: 1.6110 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1300/2046] | LR: 0.001000 | Loss: 1.5801 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1350/2046] | LR: 0.001000 | Loss: 1.5783 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1400/2046] | LR: 0.001000 | Loss: 1.7099 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1450/2046] | LR: 0.001000 | Loss: 1.5908 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1500/2046] | LR: 0.001000 | Loss: 1.7501 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1550/2046] | LR: 0.001000 | Loss: 1.6463 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1600/2046] | LR: 0.001000 | Loss: 1.5318 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1650/2046] | LR: 0.001000 | Loss: 1.4241 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1700/2046] | LR: 0.001000 | Loss: 1.5387 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1750/2046] | LR: 0.001000 | Loss: 1.5418 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1800/2046] | LR: 0.001000 | Loss: 1.9955 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1850/2046] | LR: 0.001000 | Loss: 1.6870 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1900/2046] | LR: 0.001000 | Loss: 1.6384 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [1950/2046] | LR: 0.001000 | Loss: 1.5340 | OFS Ratio: DESATIVADO
+Epoch [36/250] | Batch [2000/2046] | LR: 0.001000 | Loss: 1.8449 | OFS Ratio: DESATIVADO
+
+--- Epoch 36/250 Treino Concluído em 2874.7s ---
+    Train Avg Loss: 1.6277 | Cls: 0.2852 | Box: 0.0718 | Ldm: 0.2615 | Pose: 5.8278 | FER: 1.4002
+[VALIDAÇÃO] Avaliando época 36 com o conjunto de validação...
+    Val Avg Loss: 1.4354
+
+Checkpoint completo salvo para a época 36: ./weights/MOSAIC6/MOS_mos_s_epoch_36.pth
+
+Traceback (most recent call last):
+  File "/nobackup3/face_rec_pep/sibgrapi2026/cenv/lib/python3.8/multiprocessing/resource_sharer.py", line 143, in _serve
+    msg = conn.recv()
+  File "/nobackup3/face_rec_pep/sibgrapi2026/cenv/lib/python3.8/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "/nobackup3/face_rec_pep/sibgrapi2026/cenv/lib/python3.8/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "/nobackup3/face_rec_pep/sibgrapi2026/cenv/lib/python3.8/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
