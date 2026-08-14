@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://www.inf.ufpr.br/adsouza/assets/mosaico_UFPR_blur.jpg" alt="UFPR-PEs mosaic" width="100%">
+  <img src="https://www.inf.ufpr.br/adsouza/assets/mosaico_UFPR_blur-anonimizado.jpg" alt="UFPR-PEs mosaic" width="100%">
 </p>
 
 # UFPR-PEs
