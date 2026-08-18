@@ -1,5 +1,0 @@
-nohup: ignoring input
-Traceback (most recent call last):
-  File "/nobackup3/face_rec_pep/sibgrapi2026/MOS/TEST/test_affect_plus.py", line 8, in <module>
-    import torch
-ModuleNotFoundError: No module named 'torch'

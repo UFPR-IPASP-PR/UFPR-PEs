@@ -1,1 +1,0 @@
-MOS-S.pth Original_Size p: 7.7391  y: 4.7568  r: 7.5174  mae: 6.6711
