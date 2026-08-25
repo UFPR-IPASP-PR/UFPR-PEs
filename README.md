@@ -23,7 +23,7 @@ The benchmark is the first to include the *parda* category, which has no equival
 | Query identities | 5,103 |
 | Query images | 547,519 |
 | Gallery images | 70,861 |
-| Race/color labels | Branca, Preta, Parda, Amarela, Indígena |
+| Race/color labels | White, Black, Parda, Yellow, Indigenous |
 
 Projected final scale: 20,000+ identities.
 
