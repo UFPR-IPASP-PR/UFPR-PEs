@@ -39,7 +39,7 @@ The use of the UFPR-PEs dataset is governed by the following terms and condition
 
 ## Request Dataset
 
-Please send an e-mail to Prof. David Menotti ([menotti@inf.ufpr.br](mailto:menotti@inf.ufpr.br)), with Alexandre Diano [(adsouza@inf.ufpr.br)](([adsouza@inf.ufpr.br](mailto:adsouza@inf.ufpr.br))) in copy, to download the UFPR-PEs dataset.
+Please send an e-mail to Prof. David Menotti ([menotti@inf.ufpr.br](mailto:menotti@inf.ufpr.br)), with Alexandre Diano ([adsouza@inf.ufpr.br](mailto:adsouza@inf.ufpr.br)) in copy, to download the UFPR-PEs dataset.
 
 ```
 Subject: Application to download the UFPR-PEs dataset.
