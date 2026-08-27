@@ -27,6 +27,10 @@ The benchmark is the first to include the *parda* category, which has no equival
 
 Projected final scale: 20,000+ identities.
 
+<p align="center">
+  <img src="https://www.inf.ufpr.br/adsouza/assets/grid-politicians-full.png" alt="Grid mosaic" width="80%">
+</p>
+
 ## Status
 
 Under construction.
