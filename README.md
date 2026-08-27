@@ -1,14 +1,14 @@
-<p align="center">
-  <img src="https://www.inf.ufpr.br/adsouza/assets/mosaico_UFPR_blur-anonimizado.jpg" alt="UFPR-PEs mosaic" width="100%">
-</p>
+<p align="center"> <img src="https://www.inf.ufpr.br/adsouza/assets/mosaico_UFPR_blur-anonimizado.jpg" alt="UFPR-PEs mosaic" width="100%"> </p>
 
-# UFPR-PEs
+# UFPR-PEs Dataset
 
 **A Brazilian face recognition benchmark for demographic bias evaluation.**
 
-UFPR-PEs is a face recognition benchmark built to evaluate demographic bias on the Brazilian population. Identities come from Brazilian elected politicians, with race/color and gender labels self-declared in official Tribunal Superior Eleitoral (TSE) registration records and organized according to Instituto Brasileiro de Geografia e Estatística (IBGE) categories. Query images are frames extracted from public video, so evaluation happens under uncontrolled capture conditions rather than on curated images.
+UFPR-PEs is a face recognition benchmark built to evaluate demographic bias on the Brazilian population. Identities come from Brazilian elected politicians, with race/color and gender labels self-declared in official Tribunal Superior Eleitoral (TSE) registration records and organized according to Instituto Brasileiro de Geografia e Estatística (IBGE) categories. Query images are frames extracted from public video, so evaluation happens under uncontrolled capture conditions rather than on curated images. It has been introduced in our SIBGRAPI paper  [**PDF**](#).
 
-The benchmark is the first to include the *parda* category, which has no equivalent in international taxonomies despite covering roughly 45% of the Brazilian population.
+The benchmark is the first to include the _parda_ category, which has no equivalent in international taxonomies despite covering roughly 45% of the Brazilian population.
+
+> **Status:** under construction. The current version is described below; collection and processing of the remaining identities is ongoing.
 
 ## Highlights
 
@@ -18,23 +18,46 @@ The benchmark is the first to include the *parda* category, which has no equival
 
 ## Current version
 
-| | |
+|||
 |---|---|
-| Query identities | 5,103 |
-| Query images | 547,519 |
-| Gallery images | 70,861 |
-| Race/color labels | White, Black, Parda, Yellow, Indigenous |
+|Query identities|5,103|
+|Query images|547,519|
+|Gallery images|70,861|
+|Race/color labels|White, Black, Parda, Yellow, Indigenous|
 
 Projected final scale: 20,000+ identities.
+
+## Samples
+
+Here are some examples from the dataset:
 
 <p align="center">
   <img src="https://www.inf.ufpr.br/adsouza/assets/grid-politicians-full.png" alt="Grid mosaic" width="80%">
 </p>
 
-## Status
+## How to obtain the Dataset
 
-Under construction.
+The UFPR-PEs dataset is released for academic research only and is free to researchers from educational or research institutes for **non-commercial purposes**.
 
-## License
+Please click [**Here**](https://github.com/UFPR-IPASP-PR/UFPR-PEs/blob/main/license-agreement.md) for more info about obtaining the dataset.
 
-To be defined. Distribution will be restricted to non-commercial academic research.
+## Citation
+
+If you use the UFPR-PEs dataset in your research, please cite our paper:
+
+```bibtex
+@inproceedings{diano2026ufprpes,
+  title = {{UFPR-PEs}: A {Brazilian} Face Recognition Benchmark with Self-Declared Race/Color Labels},
+  author = {A. {Diano} and B. {Biesseck} and G. {Polo} and V. {Greg{\'o}rio} and L. {Lopes} and D. {Adam} and D. {Menotti}},
+  year = {2026},
+  booktitle = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
+  pages = {},
+  doi = {}
+}
+```
+
+Additionally, consider showing your support by starring this repository.
+
+## Contact
+
+Please contact Prof. David Menotti ([menotti@inf.ufpr.br](mailto:menotti@inf.ufpr.br)) or Alexandre Diano ([adsouza@inf.ufpr.br](mailto:adsouza@inf.ufpr.br)) with questions or comments.
