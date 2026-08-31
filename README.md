@@ -48,7 +48,7 @@ If you use the UFPR-PEs dataset in your research, please cite our paper:
 ```bibtex
 @inproceedings{diano2026ufprpes,
   title = {{UFPR-PEs}: A {Brazilian} Face Recognition Benchmark with Self-Declared Race/Color Labels},
-  author = {A. {Diano} and B. {Biesseck} and G. {Polo} and V. {Greg{\'o}rio} and L. {Lopes} and D. {Adam} and D. {Menotti}},
+  author = {A. {Diano} and B. {Biesseck} and G. {Polo} and V. {Gregorio} and L. {Lopes} and D. {Adam} and D. {Menotti}},
   year = {2026},
   booktitle = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
   pages = {},
