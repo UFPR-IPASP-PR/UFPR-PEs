@@ -1,0 +1,26 @@
+# Credenciais
+keys
+/infra/api_keys.txt
+/infra/proxies.conf
+/infra/proxychains/
+proxychains/
+
+# Estado de execução
+/checkpoints/
+/embeddings/
+/legacy/
+construction/channels_cache.json
+demanda_janelas.json
+UFPR_PEs
+infra/note.txt
+*.bak_*
+*.tmp
+
+# Logs
+proxies_health.log
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

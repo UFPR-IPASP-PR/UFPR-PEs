@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validador de Frames</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f12;
+  --panel: #16191e;
+  --panel-2: #1d2127;
+  --line: #2a2f37;
+  --text: #e8ecf1;
+  --muted: #8a93a0;
+  --selected: #3ddc84;
+  --discarded: #f5a623;
+  --error: #ff4d4d;
+  --cursor: #4dd0e1;
+  --gap: 6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font-family: inherit; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+
+#login {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #1a1f27 0%, var(--bg) 70%);
+}
+#login .card {
+  width: 360px; padding: 36px 32px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+#login h1 { font-size: 19px; font-weight: 700; letter-spacing: .2px; }
+#login p { color: var(--muted); font-size: 13px; margin: 8px 0 22px; line-height: 1.5; }
+#login input {
+  width: 100%; padding: 12px 14px; font-size: 15px; letter-spacing: 1px;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; color: var(--text);
+}
+#login input:focus { outline: none; border-color: var(--cursor); }
+#login button {
+  width: 100%; margin-top: 14px; padding: 12px; font-size: 14px; font-weight: 600;
+  background: var(--cursor); color: #062028; border: none; border-radius: 9px; cursor: pointer;
+}
+#login button:hover { filter: brightness(1.08); }
+#login .err { color: var(--error); font-size: 12.5px; margin-top: 12px; min-height: 16px; }
+
+#app { display: none; height: 100vh; grid-template-columns: 320px 1fr; }
+#app.active { display: grid; }
+
+aside {
+  background: var(--panel); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; padding: 18px; gap: 16px; overflow: hidden;
+}
+.gallery-wrap {
+  width: 100%; aspect-ratio: 1; overflow: hidden;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.gallery-wrap img { width: 100%; height: 100%; object-fit: contain; }
+.gallery-wrap .nogal { color: var(--muted); font-size: 12px; text-align: center; padding: 12px; }
+
+.pid-box { display: flex; flex-direction: column; gap: 4px; }
+.pid-box .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; }
+.pid-box .pid { font-size: 26px; font-weight: 600; letter-spacing: .5px; }
+.pid-box .name { font-size: 16px; font-weight: 600; line-height: 1.3; word-break: break-word; }
+.pid-box .ambiguous { color: var(--discarded); }
+.pid-box a { color: var(--cursor); text-decoration: none; }
+.pid-box a:hover { text-decoration: underline; }
+.pid-box a:not([href]) { color: var(--text); pointer-events: none; }
+
+.who { color: var(--muted); font-size: 12.5px; }
+.who b { color: var(--cursor); }
+.who-count { margin-top: 4px; }
+.who-count span { color: var(--text); }
+
+.legend { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+.legend .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+.legend kbd {
+  font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--text);
+  background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 2px;
+  border-radius: 5px; padding: 2px 7px; min-width: 22px; text-align: center;
+}
+.legend .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+main { display: flex; flex-direction: column; overflow: hidden; }
+
+.topbar {
+  display: flex; align-items: center; gap: 18px; padding: 14px 20px;
+  border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.topbar .stat { display: flex; flex-direction: column; gap: 2px; }
+.topbar .stat .k { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; }
+.topbar .stat .v { font-size: 15px; font-weight: 600; }
+.topbar .sel { color: var(--selected); }
+.topbar .dis { color: var(--discarded); }
+.topbar .err { color: var(--error); }
+.topbar .spacer { flex: 1; }
+.topbar .progress { text-align: right; }
+
+#mosaic {
+  flex: 1; padding: 16px 20px; display: grid; gap: var(--gap);
+  overflow: hidden; align-content: start; user-select: none;
+}
+
+.thumb {
+  position: relative; overflow: hidden; cursor: pointer;
+  background: var(--panel-2); border: 2px solid transparent; border-radius: 7px;
+}
+.thumb::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line);
+}
+.thumb img { position: absolute; top: 0; left: 0; display: block; max-width: none; }
+.thumb .box {
+  position: absolute; z-index: 2; display: none; pointer-events: none;
+  border: 2px solid var(--cursor); border-radius: 2px;
+}
+.thumb.frameview .box { display: block; }
+.thumb .tag {
+  position: absolute; top: 4px; left: 4px; z-index: 5;
+  font-family: "IBM Plex Mono", monospace; font-size: 9px; font-weight: 600; letter-spacing: .5px;
+  padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,.65);
+}
+
+.thumb.selected::before { box-shadow: inset 0 0 0 2px var(--selected); }
+.thumb.selected .tag { color: var(--selected); }
+.thumb.discarded::before { box-shadow: inset 0 0 0 2px var(--discarded); }
+.thumb.discarded .tag { color: var(--discarded); }
+
+.thumb.marked { border-color: var(--error); }
+.thumb.marked::before { box-shadow: inset 0 0 0 3px var(--error); }
+.thumb.marked::after {
+  content: "✕ ERRO"; position: absolute; inset: 0; z-index: 4;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,77,77,.32); color: #fff; font-weight: 700; font-size: 13px; letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+
+.thumb.cursor { border-color: var(--cursor); z-index: 2; }
+.thumb.cursor::before { box-shadow: inset 0 0 0 3px var(--cursor); }
+.thumb.cursor.marked::before { box-shadow: inset 0 0 0 3px var(--error), inset 0 0 0 6px var(--cursor); }
+
+.bottombar {
+  display: flex; align-items: center; gap: 14px; padding: 12px 20px;
+  border-top: 1px solid var(--line); background: var(--panel);
+}
+.bottombar button {
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+  padding: 9px 18px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+}
+.bottombar button:hover { border-color: var(--muted); }
+.bottombar button.primary { background: var(--selected); color: #052114; border-color: var(--selected); }
+.bottombar button.primary:hover { filter: brightness(1.08); }
+.bottombar button:disabled { opacity: .4; cursor: not-allowed; }
+.bottombar .note { color: var(--muted); font-size: 12px; margin-left: auto; }
+
+#done { display: none; flex: 1; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
+#done .big { font-size: 22px; font-weight: 700; }
+#done .sub { color: var(--muted); font-size: 14px; }
+
+#toast {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 40;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+  padding: 10px 18px; border-radius: 10px; font-size: 13px; opacity: 0; transition: opacity .2s;
+}
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="card">
+    <h1>Validador de Frames</h1>
+    <p>Digite seu identificador de anotador exatamente como combinado.</p>
+    <input id="annInput" class="mono" autocomplete="off" placeholder="ex: AD" autofocus>
+    <button id="loginBtn">Entrar</button>
+    <div id="loginErr" class="err"></div>
+  </div>
+</div>
+
+<div id="app">
+  <aside>
+    <div class="gallery-wrap" id="galleryWrap"></div>
+    <div class="pid-box">
+      <span class="label">Nome de Urna</span>
+      <span class="name" id="nameLabel">—</span>
+      <span class="label">Indivíduo (PID)</span>
+      <span class="pid mono" id="pidLabel">—</span>
+      <span class="label" style="margin-top:8px">Raça/cor autodeclarada</span>
+      <span class="mono" id="raceLabel" style="font-size:12px">—</span>
+      <span class="label" style="margin-top:8px">Vídeo do frame sob o cursor</span>
+      <a class="mono" id="videoLabel" target="_blank" rel="noopener noreferrer" style="font-size:12px">—</a>
+      <span class="label" style="margin-top:8px">Face alvo do frame</span>
+      <span class="mono" id="faceLabel" style="font-size:12px">—</span>
+    </div>
+        <div class="who">
+          Anotador: <b id="whoLabel" class="mono"></b>
+          <div class="who-count">Anotados por você: <span id="mineLabel" class="mono">—</span></div>
+        </div>
+    <div class="legend">
+      <div class="row"><span><span class="swatch" style="background:var(--selected)"></span>selected</span><span><span class="swatch" style="background:var(--discarded)"></span>discarded</span></div>
+      <div class="row"><span>Mover cursor</span><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span></div>
+      <div class="row"><span>Marcar / desmarcar erro</span><kbd>Espaço</kbd></div>
+      <div class="row"><span>Face / frame inteiro</span><kbd>F</kbd></div>
+      <div class="row"><span>Trocar de página</span><span><kbd>[</kbd><kbd>]</kbd></span></div>
+      <div class="row"><span>Confirmar e avançar</span><kbd>Enter</kbd></div>
+      <div class="row"><span>Voltar (corrigir)</span><kbd>Bksp</kbd></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="stat"><span class="k">Frames</span><span class="v"><span class="sel" id="selCount">0</span> / <span class="dis" id="disCount">0</span></span></div>
+      <div class="stat"><span class="k">Marcados como erro</span><span class="v err" id="errCount">0</span></div>
+      <div class="stat"><span class="k">Página</span><span class="v mono" id="pageLabel">1 / 1</span></div>
+      <div class="spacer"></div>
+      <div class="stat progress"><span class="k">Anotados / Total</span><span class="v mono" id="queueLabel">—</span></div>
+    </div>
+    <div id="mosaic"></div>
+    <div id="done">
+      <div class="big">Tudo concluído ✓</div>
+      <div class="sub">Não há mais PIDs pendentes atribuídos a você.</div>
+    </div>
+    <div class="bottombar">
+      <button id="backBtn">← Voltar</button>
+      <button id="nextBtn" class="primary">Confirmar e avançar →</button>
+      <span class="note" id="noteLabel">Clique nos frames anotados incorretamente. Se estiver tudo certo, apenas avance.</span>
+    </div>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const TARGET = 132, GAP = 6, PREFETCH_AHEAD = 5, FACE_PAD = 2.2;
+const $ = id => document.getElementById(id);
+
+const state = {
+  annotator: null,
+  queue: [],
+  queueOffset: 0,
+  totalPending: 0,
+  totalAssigned: 0,
+  totalDataset: 0,
+  annotatedTotal: 0,
+  exhausted: false,
+  idx: -1,
+  current: null,
+  cache: new Map(),
+  marks: new Map(),
+  frameView: false,
+  page: 0,
+  perPage: 1,
+  cols: 1,
+  cursor: 0,
+  dragging: false,
+  dragAction: null,
+};
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+async function api(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) {
+    let detail = r.statusText;
+    try { detail = (await r.json()).detail || detail; } catch (e) {}
+    throw new Error(detail);
+  }
+  return r.json();
+}
+
+async function doLogin() {
+  const name = $("annInput").value.trim();
+  $("loginErr").textContent = "";
+  if (!name) return;
+  try {
+    const res = await api("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ annotator: name }),
+    });
+    state.annotator = res.annotator;
+    $("whoLabel").textContent = state.annotator;
+    $("login").style.display = "none";
+    $("app").classList.add("active");
+    await fetchQueueBatch();
+    await fetchStats();
+    if (state.queue.length === 0) return showDone();
+    state.idx = 0;
+    await loadPid(state.queue[0]);
+  } catch (e) {
+    $("loginErr").textContent = e.message;
+  }
+}
+
+async function fetchStats() {
+  try {
+    const s = await api(`/api/stats?annotator=${encodeURIComponent(state.annotator)}`);
+    state.totalDataset = s.total;
+    state.annotatedTotal = s.annotated;
+    if (s.mine_total != null) $("mineLabel").textContent = `${s.mine_done} / ${s.mine_total}`;
+  } catch (e) {}
+}
+
+async function fetchQueueBatch() {
+  if (state.exhausted) return;
+  const res = await api(`/api/queue?annotator=${encodeURIComponent(state.annotator)}&offset=${state.queueOffset}&limit=20`);
+  state.queue.push(...res.pids);
+  state.queueOffset += res.pids.length;
+  state.totalPending = res.total_pending;
+  state.totalAssigned = res.total_assigned;
+  if (res.pids.length < 20) state.exhausted = true;
+}
+
+async function ensureQueueAhead() {
+  if (!state.exhausted && state.idx >= state.queue.length - PREFETCH_AHEAD) {
+    await fetchQueueBatch();
+  }
+}
+
+async function fetchPid(pid) {
+  if (state.cache.has(pid)) return state.cache.get(pid);
+  const data = await api(`/api/pid/${encodeURIComponent(pid)}?annotator=${encodeURIComponent(state.annotator)}`);
+  state.cache.set(pid, data);
+  return data;
+}
+
+function titleCase(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+}
+
+function renderName(records, ambiguous) {
+  const el = $("nameLabel");
+  el.classList.toggle("ambiguous", !!ambiguous);
+  if (!records.length) {
+    el.textContent = "—";
+    return;
+  }
+  const nodes = [];
+  records.forEach((r, i) => {
+    if (i > 0) nodes.push(document.createTextNode(" / "));
+    const text = r.ballot_name || "sem nome";
+    if (r.url) {
+      const a = document.createElement("a");
+      a.href = r.url;
+      a.textContent = text;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.title = [r.full_name, r.office, r.municipality, r.state, r.year].filter(Boolean).join(" · ");
+      nodes.push(a);
+    } else {
+      nodes.push(document.createTextNode(text));
+    }
+  });
+  el.replaceChildren(...nodes);
+}
+
+function renderRace(records) {
+  const el = $("raceLabel");
+  const races = [...new Set(records.map(r => r.race).filter(Boolean))];
+  el.classList.toggle("ambiguous", races.length > 1);
+  el.textContent = races.length ? races.map(titleCase).join(" / ") : "sem rótulo";
+}
+
+async function loadPid(pid) {
+  $("done").style.display = "none";
+  $("mosaic").style.display = "grid";
+  const data = await fetchPid(pid);
+  state.current = data;
+  if (!state.marks.has(pid)) state.marks.set(pid, new Set(data.marked_error_paths));
+  state.page = 0;
+  state.cursor = 0;
+
+  const records = data.records || [];
+  renderName(records, data.ambiguous);
+  renderRace(records);
+
+  const gw = $("galleryWrap");
+  gw.innerHTML = data.gallery_url
+    ? `<img src="${data.gallery_url}" alt="${pid}">`
+    : `<div class="nogal">Sem imagem de galeria<br>${pid}</div>`;
+  $("pidLabel").textContent = pid;
+  $("selCount").textContent = data.selected_count;
+  $("disCount").textContent = data.discarded_count;
+
+  recalcPerPage();
+  render();
+  prefetchNext();
+}
+
+function prefetchNext() {
+  const next = state.queue[state.idx + 1];
+  if (!next) return;
+  fetchPid(next).then(data => {
+    data.frames.slice(0, state.perPage).forEach(f => { const im = new Image(); im.src = f.url; });
+  }).catch(() => {});
+}
+
+function recalcPerPage() {
+  const m = $("mosaic");
+  const w = m.clientWidth - 40, h = m.clientHeight - 32;
+  state.cols = Math.max(1, Math.floor((w + GAP) / (TARGET + GAP)));
+  const rows = Math.max(1, Math.floor((h + GAP) / (TARGET + GAP)));
+  state.perPage = state.cols * rows;
+  m.style.gridTemplateColumns = `repeat(${state.cols}, 1fr)`;
+  const rowH = Math.floor((h - (rows - 1) * GAP) / rows);
+  m.style.gridTemplateRows = `repeat(${rows}, ${rowH}px)`;
+}
+
+function totalPages() {
+  return Math.max(1, Math.ceil(state.current.frames.length / state.perPage));
+}
+
+function updateCursorInfo() {
+  const video = $("videoLabel");
+  const face = $("faceLabel");
+  const f = state.current && state.current.frames[state.cursor];
+
+  if (!f) {
+    video.textContent = "—";
+    video.removeAttribute("href");
+    face.textContent = "—";
+    return;
+  }
+
+  video.textContent = f.video_id || "—";
+  if (f.video_id) {
+    video.href = `https://www.youtube.com/watch?v=${encodeURIComponent(f.video_id)}`;
+  } else {
+    video.removeAttribute("href");
+  }
+
+  if (!Array.isArray(f.bbox) || f.bbox.length < 4) {
+    face.textContent = "sem bbox";
+    return;
+  }
+
+  const w = Math.round(f.bbox[2] - f.bbox[0]);
+  const h = Math.round(f.bbox[3] - f.bbox[1]);
+  const sim = f.sim != null ? f.sim.toFixed(3) : "—";
+  face.textContent = `${w}×${h}px · sim ${sim} · ${f.n_faces} face(s)`;
+}
+
+function layoutThumb(div, img, bbox) {
+  const tw = div.clientWidth, th = div.clientHeight;
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  if (!tw || !th || !nw || !nh) return;
+  let scale, cx, cy;
+  if (bbox && !state.frameView) {
+    const bw = Math.max(1, bbox[2] - bbox[0]), bh = Math.max(1, bbox[3] - bbox[1]);
+    scale = Math.min(tw / (bw * FACE_PAD), th / (bh * FACE_PAD));
+    cx = (bbox[0] + bbox[2]) / 2;
+    cy = (bbox[1] + bbox[3]) / 2;
+  } else {
+    scale = Math.min(tw / nw, th / nh);
+    cx = nw / 2;
+    cy = nh / 2;
+  }
+  const left = tw / 2 - cx * scale, top = th / 2 - cy * scale;
+  img.style.width = nw * scale + "px";
+  img.style.height = nh * scale + "px";
+  img.style.left = left + "px";
+  img.style.top = top + "px";
+  const box = div.querySelector(".box");
+  if (box && bbox) {
+    box.style.left = left + bbox[0] * scale + "px";
+    box.style.top = top + bbox[1] * scale + "px";
+    box.style.width = (bbox[2] - bbox[0]) * scale + "px";
+    box.style.height = (bbox[3] - bbox[1]) * scale + "px";
+  }
+}
+
+function render() {
+  if (!state.current) return;
+  const frames = state.current.frames;
+  const marks = state.marks.get(state.current.pid);
+  const start = state.page * state.perPage;
+  const pageFrames = frames.slice(start, start + state.perPage);
+  const m = $("mosaic");
+  m.innerHTML = "";
+  pageFrames.forEach((f, i) => {
+    const gi = start + i;
+    const div = document.createElement("div");
+    div.className = "thumb " + f.folder + (marks.has(f.path) ? " marked" : "") + (gi === state.cursor ? " cursor" : "");
+    div.dataset.gi = gi;
+    if (state.frameView) div.classList.add("frameview");
+    div.innerHTML = `<span class="tag">${f.folder === "selected" ? "SEL" : "DIS"}</span><img loading="lazy" draggable="false" src="${f.url}"><div class="box"></div>`;
+    div.addEventListener("mousedown", e => { e.preventDefault(); startDrag(gi); });
+    div.addEventListener("mouseenter", () => { if (state.dragging) applyDrag(gi); });
+    m.appendChild(div);
+    const im = div.querySelector("img");
+    const place = () => layoutThumb(div, im, f.bbox);
+    if (im.complete && im.naturalWidth) place(); else im.addEventListener("load", place);
+  });
+  $("errCount").textContent = marks.size;
+  $("pageLabel").textContent = `${state.page + 1} / ${totalPages()}`;
+  $("queueLabel").textContent = `${state.annotatedTotal} / ${state.totalDataset}`;
+  $("backBtn").disabled = state.idx <= 0;
+  updateCursorInfo();
+}
+
+function toggleMark(globalIndex) {
+  const marks = state.marks.get(state.current.pid);
+  const f = state.current.frames[globalIndex];
+  if (marks.has(f.path)) marks.delete(f.path); else marks.add(f.path);
+  state.cursor = globalIndex;
+  render();
+}
+
+function startDrag(gi) {
+  const marks = state.marks.get(state.current.pid);
+  const f = state.current.frames[gi];
+  state.dragging = true;
+  state.dragAction = marks.has(f.path) ? "unmark" : "mark";
+  applyDrag(gi);
+}
+
+function applyDrag(gi) {
+  const marks = state.marks.get(state.current.pid);
+  const f = state.current.frames[gi];
+  if (state.dragAction === "mark") marks.add(f.path); else marks.delete(f.path);
+  state.cursor = gi;
+  const m = $("mosaic");
+  const div = m.querySelector(`[data-gi="${gi}"]`);
+  if (div) {
+    div.classList.toggle("marked", marks.has(f.path));
+    m.querySelectorAll(".thumb.cursor").forEach(el => el.classList.remove("cursor"));
+    div.classList.add("cursor");
+  }
+  updateCursorInfo();
+  $("errCount").textContent = marks.size;
+}
+
+function moveCursor(delta) {
+  const n = state.current.frames.length;
+  state.cursor = Math.max(0, Math.min(n - 1, state.cursor + delta));
+  const targetPage = Math.floor(state.cursor / state.perPage);
+  if (targetPage !== state.page) state.page = targetPage;
+  render();
+}
+
+function changePage(delta) {
+  const tp = totalPages();
+  const np = Math.max(0, Math.min(tp - 1, state.page + delta));
+  if (np === state.page) return;
+  state.page = np;
+  state.cursor = np * state.perPage;
+  render();
+}
+
+async function commitAndNext() {
+  if (!state.current) return;
+  const pid = state.current.pid;
+  const marks = state.marks.get(pid);
+  $("nextBtn").disabled = true;
+  try {
+    const res = await api(`/api/pid/${encodeURIComponent(pid)}/commit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ annotator: state.annotator, error_paths: [...marks] }),
+    });
+    state.cache.delete(pid);
+    await fetchStats();
+    toast(res.errors_count ? `${pid}: ${res.errors_count} erro(s) registrado(s)` : `${pid}: confirmado, tudo certo`);
+    state.idx += 1;
+    await ensureQueueAhead();
+    if (state.idx >= state.queue.length) { showDone(); return; }
+    await loadPid(state.queue[state.idx]);
+  } catch (e) {
+    toast("Erro ao salvar: " + e.message);
+  } finally {
+    $("nextBtn").disabled = false;
+  }
+}
+
+async function goBack() {
+  if (state.idx <= 0) return;
+  state.idx -= 1;
+  await loadPid(state.queue[state.idx]);
+}
+
+function showDone() {
+  state.current = null;
+  $("mosaic").style.display = "none";
+  $("done").style.display = "flex";
+  $("queueLabel").textContent = `${state.annotatedTotal} / ${state.totalDataset}`;
+  $("pidLabel").textContent = "—";
+  $("galleryWrap").innerHTML = "";
+  renderName([], false);
+  $("raceLabel").textContent = "—";
+  $("raceLabel").classList.remove("ambiguous");
+  updateCursorInfo();
+}
+
+$("loginBtn").onclick = doLogin;
+$("annInput").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+$("nextBtn").onclick = commitAndNext;
+$("backBtn").onclick = goBack;
+
+document.addEventListener("mouseup", () => {
+  if (state.dragging) { state.dragging = false; state.dragAction = null; render(); }
+});
+
+window.addEventListener("resize", () => {
+  if (!state.current) return;
+  recalcPerPage();
+  if (state.page >= totalPages()) state.page = totalPages() - 1;
+  render();
+});
+
+document.addEventListener("keydown", e => {
+  if ($("login").style.display !== "none" || !state.current) return;
+  switch (e.key) {
+    case "ArrowRight": e.preventDefault(); moveCursor(1); break;
+    case "ArrowLeft": e.preventDefault(); moveCursor(-1); break;
+    case "ArrowDown": e.preventDefault(); moveCursor(state.cols); break;
+    case "ArrowUp": e.preventDefault(); moveCursor(-state.cols); break;
+    case " ": e.preventDefault(); toggleMark(state.cursor); break;
+    case "f": case "F": e.preventDefault(); state.frameView = !state.frameView; render(); break;
+    case "[": e.preventDefault(); changePage(-1); break;
+    case "]": e.preventDefault(); changePage(1); break;
+    case "Enter": e.preventDefault(); commitAndNext(); break;
+    case "Backspace": e.preventDefault(); goBack(); break;
+  }
+});
+</script>
+</body>
+</html>
