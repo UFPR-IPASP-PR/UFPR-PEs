@@ -10,8 +10,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 BASE_DIR = Path(__file__).resolve().parent
-DATASET_ROOT = Path("/nobackup3/face_rec_pep/dataset_pep/frames_v2")
-GALLERY_ROOT = Path("/experiments/adsouza/image_gallery_completed/")
+DATASET_ROOT = Path("/nobackup3/face_rec_pep/UFPR_PEs/dataset_v3/frames")
+GALLERY_ROOT = Path("/nobackup3/face_rec_pep/UFPR_PEs/dataset_v3/image_gallery")
 DEMOGRAPHICS_CSV = Path("/nobackup3/face_rec_pep/UFPR_PEs/dataset_v3/csv/politicos_PID_final.csv")
 ANNOTATIONS_DIR = BASE_DIR / "annotations"
 ASSIGNMENTS_FILE = BASE_DIR / "assignments.json"
@@ -37,6 +37,7 @@ COL_URL = "URL_PERFIL"
 COL_YEAR = "ANO_ELEICAO"
 COL_RACE = "DS_COR_RACA"
 
+VERIFY_CHECKPOINT = Path("/home/adsouza/pipelineV2/checkpoints/checkpoint_fase3_verificacao.json")
 ANNOTATIONS_DIR.mkdir(parents=True, exist_ok=True)
 
 _POLITICIANS = None
@@ -125,8 +126,53 @@ def is_done(pid):
     return annotation_path(pid).exists()
 
 
+_ACCEPTED_PIDS = None
+
+
+def load_accepted_pids():
+    global _ACCEPTED_PIDS
+    if _ACCEPTED_PIDS is not None:
+        return _ACCEPTED_PIDS
+    pids = set()
+    if not VERIFY_CHECKPOINT.is_file():
+        print(f"[warning] verification checkpoint not found: {VERIFY_CHECKPOINT}")
+        _ACCEPTED_PIDS = pids
+        return pids
+    data = json.loads(VERIFY_CHECKPOINT.read_text())
+    for key, entry in data.items():
+        if entry.get("status") == "ACEITO":
+            pids.add(key.split("|", 1)[0])
+    print(f"[info] {len(pids)} PIDs with at least one accepted video")
+    _ACCEPTED_PIDS = pids
+    return pids
+
+def check_dataset_consistency():
+    accepted = load_accepted_pids()
+    if not accepted:
+        return
+    disk = set(list_all_pids())
+    hit = len(disk & accepted)
+    print(f"[info] {DATASET_ROOT}: {len(disk)} PIDs on disk, {hit} of {len(accepted)} accepted PIDs found")
+    if hit < 0.5 * len(accepted):
+        print("[warning] fewer than half the accepted PIDs are on disk — check DATASET_ROOT")
+
+def video_has_selected(video_dir):
+    sub = video_dir / SELECTED_DIRNAME
+    if not sub.is_dir():
+        return False
+    return any(f.suffix.lower() in IMAGE_EXTS for f in sub.iterdir())
+
+
+def pid_has_selected(pid):
+    pid_dir = DATASET_ROOT / pid
+    if not pid_dir.is_dir():
+        return False
+    return any(video_has_selected(v) for v in pid_dir.iterdir() if v.is_dir())
+
 def generate_assignments():
-    pending = [pid for pid in list_all_pids() if not is_done(pid)]
+    accepted = load_accepted_pids()
+    pending = [pid for pid in list_all_pids()
+               if not is_done(pid) and pid in accepted and pid_has_selected(pid)]
     random.Random(SEED).shuffle(pending)
     buckets = {name: [] for name in ANNOTATORS}
     for i, pid in enumerate(pending):
@@ -245,7 +291,7 @@ def queue(annotator: str, offset: int = 0, limit: int = BATCH_SIZE):
 
 @app.get("/api/stats")
 def stats(annotator: str = ""):
-    total = len(list_all_pids())
+    total = len(load_accepted_pids() & set(list_all_pids()))
     annotated = len(list(ANNOTATIONS_DIR.glob("*.json")))
     result = {"total": total, "annotated": annotated}
     if annotator in ANNOTATORS:
@@ -312,6 +358,7 @@ def commit(pid: str, payload: CommitIn):
     annotation_path(pid).write_text(json.dumps(record, indent=2, ensure_ascii=False))
     return {"ok": True, "pid": pid, "errors_count": len(errors)}
 
+check_dataset_consistency()
 
 if __name__ == "__main__":
     import uvicorn

@@ -1,457 +1,339 @@
+import argparse
 import glob
+import json
 import os
-import queue
-import random
-import shutil
+import re
 import subprocess
-import tempfile
-import threading
+import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-from common import (AUDIT_MAX, AUDIT_MIN, CS_SELECT, CS_THRESHOLD,
-                    EXTRACTION_FPS, MAX_ATTEMPTS, MAX_WINDOWS,
-                    MIN_ACCEPT_FRAMES, SHORT_VIDEO, TERMINAL_VERIFY_STATUSES,
-                    WINDOW_DUR, append_checkpoint, clear_workers,
+from common import (BASE_V3, CS_SELECT, CS_THRESHOLD, DOWNLOAD_TIMEOUT,
+                    GALLERY_MODULES, JOURNAL_MAX, MAX_ATTEMPTS,
+                    MIN_ACCEPT_FRAMES, ORT_THREADS, VERIFY_WAIT,
+                    VERIFY_WAIT_MAX, VIDEOS_V1, append_checkpoint,
                     compact_checkpoint, env_bin, exhausted_windows,
-                    ffprobe_duration, get_face_app, install_signal_handlers,
-                    json_lock, load_checkpoint, load_json, now_ts,
-                    register_workers, run_group, save_json, shutdown_workers,
-                    window_positions)
+                    ffprobe_duration, get_face_app, index_phase1,
+                    index_pids_by_video, install_signal_handlers,
+                    journal_is_large, journal_path, json_lock, largest_face,
+                    load_checkpoint, load_json, load_proxies, now_ts,
+                    run_group, save_json, save_npy, should_requeue,
+                    shutdown_workers, window_exhausted, window_positions)
+
+from download import (build_download_queue, classify_error, cmd_download,
+                      cmd_mirror, download_window, download_with_rotation,
+                      error_summary, mirror_window, remove_partials)
+from verify import (build_verify_queue, cmd_verify, extract_frames,
+                    extract_to_dir, legacy_video_path, process_pair,
+                    resolve_window, verify_frames, verify_worker)
 
 
-def extract_frames(video_path, tmp_dir, start=None):
-    cap = WINDOW_DUR if start is not None else SHORT_VIDEO
-    ffmpeg = env_bin("ffmpeg")
-    cmd = [ffmpeg, "-y", "-v", "error", "-threads", "2"]
-    if start is not None:
-        cmd += ["-ss", str(start)]
-    cmd += ["-t", str(cap), "-i", video_path,
-            "-vf", f"fps={EXTRACTION_FPS}", "-strict", "unofficial",
-            os.path.join(tmp_dir, "f_%04d.jpg")]
-    try:
-        proc = run_group(cmd, timeout=300)
-    except subprocess.TimeoutExpired as e:
-        proc = subprocess.CompletedProcess(cmd, 1, "", e.stderr or "timeout")
-    frames = sorted(glob.glob(os.path.join(tmp_dir, "f_*.jpg")))
-    if not frames:
-        cmd2 = [ffmpeg, "-y", "-v", "error", "-threads", "2"]
-        if start is not None:
-            cmd2 += ["-ss", str(start)]
-        cmd2 += ["-t", str(cap), "-i", video_path,
-                 "-vf", "select=not(mod(n\\,15))", "-fps_mode", "vfr",
-                 "-strict", "unofficial",
-                 os.path.join(tmp_dir, "f_%04d.jpg")]
-        try:
-            proc = run_group(cmd2, timeout=300)
-        except subprocess.TimeoutExpired as e:
-            proc = subprocess.CompletedProcess(cmd2, 1, "",
-                                               e.stderr or "timeout")
-        frames = sorted(glob.glob(os.path.join(tmp_dir, "f_*.jpg")))
-    if not frames and proc.stderr:
-        last = proc.stderr.strip().splitlines()[-1][:200]
-        print(f"    ffmpeg 0 frames in {video_path}: {last}", flush=True)
-    return frames
-
-
-def extract_to_dir(video_path, start=None):
-    tmp = tempfile.mkdtemp(prefix="win_")
-    try:
-        frames = extract_frames(video_path, tmp, start)
-    except Exception:
-        shutil.rmtree(tmp, ignore_errors=True)
-        raise
-    return tmp, frames
-
-
-def verify_frames(app, frames, target_emb, pid, vid, pos, output_dir,
-                  readers=2):
+def cmd_gallery(args):
     import cv2
-    sims = []
-    approved = 0
-    records = []
-    with ThreadPoolExecutor(max_workers=readers) as pool:
-        for fpath, img in zip(frames, pool.map(cv2.imread, frames)):
-            if img is None:
-                continue
-            faces = app.get(img)
-            faces_info = []
-            best_cs = -1.0
-            best_idx = -1
-            for face in faces:
-                cs = float(np.dot(face.normed_embedding, target_emb))
-                if cs > best_cs:
-                    best_cs = cs
-                    best_idx = len(faces_info)
-                faces_info.append(
-                    {"bbox": [round(float(x), 2) for x in face.bbox],
-                     "sim_alvo": round(cs, 4),
-                     "alvo": False})
-            if best_idx < 0:
-                continue
-            faces_info[best_idx]["alvo"] = True
-            sims.append(best_cs)
-            records.append((fpath, best_cs, faces_info))
-            if best_cs >= CS_THRESHOLD:
-                approved += 1
-    accepted = approved >= MIN_ACCEPT_FRAMES
-    bboxes = {}
-    for fpath, cs, faces_info in records:
-        folder = "selected" if cs >= CS_SELECT else "discarded"
-        dest_dir = os.path.join(output_dir, pid, vid, folder)
-        os.makedirs(dest_dir, exist_ok=True)
-        base = os.path.splitext(os.path.basename(fpath))[0]
-        name = f"janela{pos}_{base}_sim{cs:.4f}.jpg"
-        dest = os.path.join(dest_dir, name)
-        shutil.copyfile(fpath, dest + ".tmp.jpg")
-        os.replace(dest + ".tmp.jpg", dest)
-        bboxes[name] = {"janela": pos, "pasta": folder, "faces": faces_info}
-    if bboxes:
-        bbox_path = os.path.join(output_dir, pid, vid, "bboxes.json")
-        merged = load_json(bbox_path, {})
-        merged.update(bboxes)
-        save_json(bbox_path, merged)
-    return accepted, sims
-
-
-def legacy_video_path(videos_v1_dirs, pid, vid):
-    for base in videos_v1_dirs:
-        p = os.path.join(base, pid, vid + ".mp4")
-        if os.path.exists(p):
-            return p
-    return None
-
-
-def resolve_window(pid, vid, pos, dur, videos_dir, legacy, exhausted):
-    window_path = os.path.join(videos_dir, pid, vid, f"janela_{pos}.mp4")
-    if os.path.exists(window_path):
-        return window_path, None, None
-    old_path = os.path.join(videos_dir, vid, f"janela_{pos}.mp4")
-    if os.path.exists(old_path):
-        return old_path, None, None
-    if legacy:
-        start = None if pos == "full" else int(dur * int(pos) / 100)
-        return legacy, start, None
-    if pos in exhausted:
-        return None, None, "SKIP"
-    return None, None, "DEMAND"
-
-
-def process_pair(app, target_emb, pid, vid, dur, videos_v1_dirs, videos_dir,
-                 output_dir, done_windows, exhausted=()):
-    legacy = legacy_video_path(videos_v1_dirs, pid, vid)
-    if legacy:
-        disk_dur = ffprobe_duration(legacy)
-        if disk_dur and disk_dur > 1:
-            dur = disk_dur
-    positions = [p for p in window_positions(dur)[:MAX_WINDOWS]
-                 if not (p in done_windows
-                         and not done_windows[p]["aceita"])]
-    result = None
-    demand_pos = None
+    app = get_face_app(args.det_size, gpu_id=args.gpu,
+                       modules=GALLERY_MODULES)
+    index = load_json(args.index, {})
+    if os.path.exists(args.out) and index:
+        embs = list(np.load(args.out))
+    else:
+        embs = []
+        index = {}
+    files = sorted(glob.glob(os.path.join(args.gallery_dir, "*")))
+    rx = re.compile(args.pid_regex)
     pending = []
-    for pos in positions:
-        path, start, flag = resolve_window(
-            pid, vid, pos, dur, videos_dir, legacy, exhausted)
-        if flag == "DEMAND":
-            if demand_pos is None:
-                demand_pos = pos
-            break
-        if flag == "SKIP":
+    for a in files:
+        m = rx.search(os.path.basename(a))
+        if m and m.group(1) not in index:
+            pending.append((m.group(1), a))
+    print(f"Gallery: {len(files)} files, {len(index)} already processed, "
+          f"{len(pending)} pending")
+    no_face = []
+    for i, (pid, path) in enumerate(pending):
+        img = cv2.imread(path)
+        if img is None:
+            no_face.append(pid)
             continue
-        pending.append((pos, path, start))
+        faces = app.get(img)
+        face = largest_face(faces)
+        if face is None:
+            no_face.append(pid)
+            continue
+        emb = face.normed_embedding.astype(np.float32)
+        index[pid] = len(embs)
+        embs.append(emb)
+        if (i + 1) % args.save_every == 0:
+            save_npy(args.out, np.stack(embs))
+            save_json(args.index, index)
+            print(f"  [{i + 1}/{len(pending)}] checkpoint saved")
+    if embs:
+        save_npy(args.out, np.stack(embs))
+    save_json(args.index, index)
+    if no_face:
+        save_json(args.no_face, no_face)
+    print(f"Done: {len(index)} PIDs with embedding, "
+          f"{len(no_face)} with no face detected")
 
-    if result is None and pending:
-        with ThreadPoolExecutor(max_workers=1) as pool:
-            future = pool.submit(extract_to_dir, pending[0][1],
-                                 pending[0][2])
-            for i, (pos, path, start) in enumerate(pending):
-                tmp, frames = future.result()
-                if i + 1 < len(pending):
-                    nxt = pending[i + 1]
-                    future = pool.submit(extract_to_dir, nxt[1], nxt[2])
-                try:
-                    accepted, sims = verify_frames(
-                        app, frames, target_emb, pid, vid, pos, output_dir)
-                finally:
-                    shutil.rmtree(tmp, ignore_errors=True)
-                done_windows[pos] = {
-                    "aceita": accepted,
-                    "frames_extraidos": len(frames),
-                    "n_frames": len(sims),
-                    "max_sim": max(sims) if sims else 0.0,
-                    "media_sim": float(np.mean(sims)) if sims else 0.0,
-                }
-                if accepted:
-                    result = "ACEITO"
-                    break
 
-    if result is None:
-        all_positions = window_positions(dur)[:MAX_WINDOWS]
-        has_pending = any(p not in done_windows and p not in exhausted
-                          for p in all_positions)
-        if has_pending and not legacy:
-            result = "AGUARDANDO_JANELA"
-        elif not done_windows and not legacy:
-            result = "SEM_JANELA"
+def tmux(*cmd):
+    subprocess.run(["tmux"] + list(cmd), check=False)
+
+
+def cmd_orchestrate(args):
+    proxies = load_proxies(args.proxies)
+    session = args.session
+    here = os.path.abspath(__file__)
+    py = sys.executable
+    tmux_windows = []
+    gpus = [g for g in str(args.gpu_ids).split(",") if g != ""] or ["0"]
+    if not args.no_verify:
+        tmux_windows.append((
+            "verify_legacy",
+            f"{py} {here} verify --legacy-only --loop "
+            f"--workers {args.verify_workers} --gpu-ids {gpus[0]} "
+            f"--ort-threads {args.ort_threads} --with-window-only "
+            f"--videos-v1 {args.videos_v1}"))
+        tmux_windows.append((
+            "verify_new",
+            f"{py} {here} verify --new-only --loop "
+            f"--workers {args.verify_workers} --gpu-ids {gpus[0]} "
+            f"--ort-threads {args.ort_threads} --with-window-only "
+            f"--videos-v1 {args.videos_v1}"))
+    for i, p in enumerate(proxies):
+        tmux_windows.append((f"dl_{p['name']}",
+                             f"{py} {here} download --proxy {p['name']} "
+                             f"--shard {i}/{len(proxies)} "
+                             f"--proxy-retries {args.proxy_retries} --loop"))
+    if not tmux_windows:
+        print("Nothing to orchestrate (no proxies and --no-verify)")
+        return
+    tmux("kill-session", "-t", session)
+    for i, (name, cmd) in enumerate(tmux_windows):
+        if i == 0:
+            tmux("new-session", "-d", "-s", session, "-n", name)
         else:
-            result = "NO_TARGET"
-    if result == "NO_TARGET" and done_windows and \
-            all(j.get("frames_extraidos", 0) == 0
-                for j in done_windows.values()):
-        if not legacy:
-            result = "ERRO"
-        else:
-            demand_pos = None
-            result = "SEM_FRAMES"
-    max_sim = max((j["max_sim"] for j in done_windows.values()), default=0.0)
-    return result, done_windows, max_sim, demand_pos
+            tmux("new-window", "-t", session, "-n", name)
+        tmux("send-keys", "-t", f"{session}:{name}", cmd, "Enter")
+    verifiers = 0 if args.no_verify else 2
+    print(f"tmux session '{session}' created: {verifiers} verifiers + "
+          f"{len(proxies)} download workers")
+    print(f"Follow with: tmux attach -t {session}")
 
 
-def build_verify_queue(phase1, legacy_processed, ckpt3):
-    pairs = []
+def cmd_report(args):
+    phase1 = load_json(args.phase1, {})
+    ckpt2 = load_checkpoint(args.ckpt2)
+    ckpt3 = load_checkpoint(args.ckpt3)
+    legacy_processed = load_json(args.legacy_processed, {})
+    report = {}
     for pid, entry in phase1.items():
-        for v in entry.get("top", []):
-            vid = v["video_id"]
+        videos = [v["video_id"] for v in entry.get("top", [])]
+        states = {}
+        for vid in videos:
             key = f"{pid}|{vid}"
-            if key in legacy_processed:
-                continue
-            previous = ckpt3.get(key, {})
-            state = previous.get("status")
-            if state in TERMINAL_VERIFY_STATUSES:
-                continue
-            if state in ("ERRO", "AGUARDANDO_JANELA") and \
-                    previous.get("tentativas", 0) >= MAX_ATTEMPTS:
-                continue
-            pairs.append((pid, vid, v.get("duration", 0)))
-    return pairs
-
-
-def verify_worker(wq, rq, cfg):
-    install_signal_handlers()
-    gallery = np.load(cfg["gallery"], mmap_mode="r")
-    index = load_json(cfg["gallery_index"], {})
-    app = get_face_app(cfg["det_size"], gpu_id=cfg["gpu_id"],
-                       ort_threads=cfg["ort_threads"],
-                       lean_arena=cfg["lean_arena"],
-                       require_cuda=cfg.get("require_cuda", False))
-    while True:
-        item = wq.get()
-        if item is None:
-            break
-        pid, vid, dur, done_windows, exhausted = item
-        try:
-            target_emb = np.asarray(gallery[index[pid]], dtype=np.float32)
-            result, dw, max_sim, demand_pos = process_pair(
-                app, target_emb, pid, vid, dur, cfg["videos_v1_dirs"],
-                cfg["videos_dir"], cfg["output_dir"], done_windows,
-                exhausted)
-            rq.put((pid, vid, result, dw, max_sim, demand_pos, None))
-        except Exception as e:
-            rq.put((pid, vid, "ERRO", done_windows, 0.0, None,
-                    f"{type(e).__name__}: {e}"[:300]))
-
-
-def record_result(args, ckpt3, pid, vid, result, done_windows,
-                  max_sim, demand_pos, error):
-    if demand_pos is not None:
-        json_lock(args.demand, lambda d: d.__setitem__(vid, demand_pos))
-    key = f"{pid}|{vid}"
-    previous = ckpt3.get(key, {})
-    entry = {
-        "status": result,
-        "janelas": done_windows,
-        "max_sim": max_sim,
-        "auditar": result == "NO_TARGET" and AUDIT_MIN <= max_sim < AUDIT_MAX,
-        "tentativas": previous.get("tentativas", 0) + 1,
+            if key in ckpt3:
+                states[vid] = ckpt3[key].get("status", "PENDING")
+            elif key in legacy_processed:
+                states[vid] = "LEGACY_PROCESSED"
+            else:
+                states[vid] = "PENDING"
+        report[pid] = {
+            "n_videos": len(videos),
+            "accepted": sum(1 for s in states.values() if s == "ACEITO"),
+            "no_target": sum(1 for s in states.values() if s == "NO_TARGET"),
+            "error": sum(1 for s in states.values() if s == "ERRO"),
+            "legacy_processed": sum(1 for s in states.values()
+                                    if s == "LEGACY_PROCESSED"),
+            "pending": sum(1 for s in states.values()
+                           if s in ("PENDING", "AGUARDANDO_JANELA")),
+            "no_window": sum(1 for s in states.values()
+                             if s == "SEM_JANELA"),
+            "no_frames": sum(1 for s in states.values()
+                             if s == "SEM_FRAMES"),
+        }
+    total = lambda field: sum(r[field] for r in report.values())
+    summary = {
+        "candidates": len(report),
+        "with_accept": sum(1 for r in report.values() if r["accepted"]),
+        "pairs_total": total("n_videos"),
+        "pairs_accepted": total("accepted"),
+        "pairs_no_target": total("no_target"),
+        "pairs_error": total("error"),
+        "pairs_error_at_cap": sum(
+            1 for v in ckpt3.values()
+            if v.get("status") == "ERRO"
+            and v.get("tentativas", 0) >= MAX_ATTEMPTS),
+        "pairs_legacy": total("legacy_processed"),
+        "verify_queue": total("pending"),
+        "pairs_no_window": total("no_window"),
+        "pairs_no_frames": total("no_frames"),
+        "awaiting_download": sum(1 for v in ckpt3.values()
+                                 if v.get("status") == "AGUARDANDO_JANELA"),
+        "downloads_ok": sum(1 for v in ckpt2.values()
+                            if v.get("status") == "OK"),
+        "pairs_verified": len(ckpt3),
         "ts": now_ts(),
     }
-    if error:
-        entry["erro"] = error
-    ckpt3[key] = entry
-    append_checkpoint(args.checkpoint, key, entry)
+    save_json(args.out, {"summary": summary, "per_candidate": report})
+    print(json.dumps(summary, indent=1, ensure_ascii=False))
 
 
-def feed_queue(wq, pending, task, n_workers):
-    for pid, vid, dur in pending:
-        wq.put(task(pid, vid, dur))
-    for _ in range(n_workers):
-        wq.put(None)
+def main():
+    parser = argparse.ArgumentParser(
+        description="UFPR-PEs pipeline v2: gallery, download, "
+                    "verification and orchestration")
+    sub = parser.add_subparsers(dest="cmd", required=True)
 
+    g = sub.add_parser("gallery")
+    g.add_argument("--gallery-dir", default=f"{BASE_V3}/image_gallery")
+    g.add_argument("--out", default="../embeddings/gallery_r100.npy")
+    g.add_argument("--index", default="../embeddings/gallery_r100_index.json")
+    g.add_argument("--no-face", default="../embeddings/gallery_sem_face.json")
+    g.add_argument("--pid-regex", default=r"^(\d+)")
+    g.add_argument("--det-size", type=int, default=640)
+    g.add_argument("--save-every", type=int, default=500)
+    g.add_argument("--gpu", type=int, default=0)
+    g.set_defaults(func=cmd_gallery)
 
-def drain_queue(wq, feeder, limit=120):
-    deadline = time.monotonic() + limit
-    while feeder.is_alive() and time.monotonic() < deadline:
-        try:
-            wq.get(timeout=1)
-        except queue.Empty:
-            pass
-    feeder.join(timeout=5)
+    d = sub.add_parser("download")
+    d.add_argument("--phase1",
+                   default="../checkpoints/checkpoint_fase1_busca.json")
+    d.add_argument("--checkpoint",
+                   default="../checkpoints/checkpoint_fase2_download.json")
+    d.add_argument("--legacy-downloaded",
+                   default="../legacy/legacy_downloaded.json")
+    d.add_argument("--legacy-status",
+                   default="../legacy/legacy_video_status.json")
+    d.add_argument("--proxies", default="../infra/proxies.conf")
+    d.add_argument("--proxy", default="")
+    d.add_argument("--pot-url", default="http://127.0.0.1:4416")
+    d.add_argument("--proxychains-bin", default="~/.local/bin/proxychains4")
+    d.add_argument("--videos-dir", default=f"{BASE_V3}/videos")
+    d.add_argument("--demand", default="../checkpoints/demanda_janelas.json")
+    d.add_argument("--throttle", type=float, default=5)
+    d.add_argument("--cooldown", type=float, default=30)
+    d.add_argument("--proxy-retries", type=int, default=3,
+                   help="on BLOCKED/INFRA, how many distinct exit IPs to try "
+                        "before marking the window")
+    d.add_argument("--limit", type=int, default=0)
+    d.add_argument("--shard", default="",
+                   help="i/n: process only slice i of the queue (prevents "
+                        "concurrent workers from downloading the same video)")
+    d.add_argument("--timeout", type=float, default=DOWNLOAD_TIMEOUT,
+                   help="seconds per download attempt before killing the "
+                        "process group and switching proxy")
+    d.add_argument("--loop", action="store_true")
+    d.add_argument("--compact-after", type=int, default=JOURNAL_MAX,
+                   help="size in bytes of the .jsonl journal that triggers "
+                        "compaction of checkpoint 2")
+    d.set_defaults(func=cmd_download)
 
+    v = sub.add_parser("verify")
+    v.add_argument("--phase1",
+                   default="../checkpoints/checkpoint_fase1_busca.json")
+    v.add_argument("--checkpoint",
+                   default="../checkpoints/checkpoint_fase3_verificacao.json")
+    v.add_argument("--legacy-processed",
+                   default="../legacy/legacy_processed.json")
+    v.add_argument("--gallery", default="../embeddings/gallery_r100.npy")
+    v.add_argument("--gallery-index",
+                   default="../embeddings/gallery_r100_index.json")
+    v.add_argument("--videos-v1", default=VIDEOS_V1,
+                   help="v1 video folders, comma-separated")
+    v.add_argument("--videos-dir", default=f"{BASE_V3}/videos")
+    v.add_argument("--output-dir", default=f"{BASE_V3}/frames")
+    v.add_argument("--demand", default="../checkpoints/demanda_janelas.json")
+    v.add_argument("--ckpt2",
+                   default="../checkpoints/checkpoint_fase2_download.json")
+    v.add_argument("--det-size", type=int, default=640)
+    v.add_argument("--limit", type=int, default=0)
+    v.add_argument("--legacy-only", action="store_true")
+    v.add_argument("--new-only", action="store_true",
+                   help="complement of --legacy-only: only pairs with no v1 "
+                        "video on disk (windows downloaded by phase 2)")
+    v.add_argument("--with-window-only", action="store_true",
+                   help="process only pairs whose window is already on disk; "
+                        "avoids scanning tens of thousands of empty paths")
+    v.add_argument("--workers", type=int, default=1,
+                   help="parallel verification processes on the GPU")
+    v.add_argument("--gpu-ids", default="0",
+                   help="GPUs used by the workers, round-robin (e.g. 0,1)")
+    v.add_argument("--ort-threads", type=int, default=ORT_THREADS,
+                   help="intra-op threads per onnxruntime session")
+    v.add_argument("--allow-cpu", action="store_true",
+                   help="allow onnxruntime to run on CPU; without it, verify "
+                        "aborts when CUDAExecutionProvider fails to load, "
+                        "instead of silently running ~50x slower")
+    v.add_argument("--lean-arena", action="store_true",
+                   help="arena_extend_strategy=kSameAsRequested; saves "
+                        "VRAM at the cost of speed")
+    v.add_argument("--shuffle", type=int, default=0,
+                   help="seed to shuffle the queue; use different seeds "
+                        "in concurrent verify processes")
+    v.add_argument("--compact-every", type=int, default=2000,
+                   help="pairs between compactions of the checkpoint 3 "
+                        "journal")
+    v.add_argument("--loop", action="store_true")
+    v.set_defaults(func=cmd_verify)
 
-def filter_with_window(pairs, videos_dir):
-    kept = []
-    for pid, vid, dur in pairs:
-        d = os.path.join(videos_dir, pid, vid)
-        if os.path.isdir(d) and any(f.startswith("janela_")
-                                    for f in os.listdir(d)):
-            kept.append((pid, vid, dur))
-    return kept
+    o = sub.add_parser("orchestrate")
+    o.add_argument("--proxies", default="../infra/proxies.conf")
+    o.add_argument("--session", default="pipelinev2")
+    o.add_argument("--no-verify", action="store_true",
+                   help="download workers only (verify runs separately)")
+    o.add_argument("--gpu-ids", default="0",
+                   help="GPU for the legacy verify and the new-videos verify")
+    o.add_argument("--videos-v1", default=VIDEOS_V1,
+                   help="passed to both verifiers; it is what separates "
+                        "the legacy queue from the new-videos queue")
+    o.add_argument("--verify-workers", type=int, default=1,
+                   help="GPU workers in EACH of the two verifiers; each "
+                        "worker takes ~2-3 GB of VRAM and the GPUs are "
+                        "shared, so check nvidia-smi before raising this "
+                        "number")
+    o.add_argument("--ort-threads", type=int, default=2,
+                   help="intra-op threads per verify worker")
+    o.add_argument("--proxy-retries", type=int, default=3,
+                   help="passed to each download worker; 1 keeps strict "
+                        "isolation of 1 worker per exit IP")
+    o.set_defaults(func=cmd_orchestrate)
 
+    e = sub.add_parser("mirror")
+    e.add_argument("--phase1",
+                   default="../checkpoints/checkpoint_fase1_busca.json")
+    e.add_argument("--checkpoint",
+                   default="../checkpoints/checkpoint_fase2_download.json")
+    e.add_argument("--videos-dir", default=f"{BASE_V3}/videos")
+    e.add_argument("--dry-run", action="store_true")
+    e.set_defaults(func=cmd_mirror)
 
-def cmd_verify(args):
-    gallery = np.load(args.gallery, mmap_mode="r")
-    index = load_json(args.gallery_index, {})
-    phase1 = load_json(args.phase1, {})
-    legacy_processed = load_json(args.legacy_processed, {})
-    ckpt3 = load_checkpoint(args.checkpoint)
-    ckpt2 = load_checkpoint(args.ckpt2)
-    videos_v1_dirs = [d for d in args.videos_v1.split(",") if d]
-    pairs = build_verify_queue(phase1, legacy_processed, ckpt3)
-    del phase1, legacy_processed
-    if args.legacy_only:
-        pairs = [(pid, vid, dur) for pid, vid, dur in pairs
-                 if legacy_video_path(videos_v1_dirs, pid, vid)]
-    elif args.new_only:
-        pairs = [(pid, vid, dur) for pid, vid, dur in pairs
-                 if not legacy_video_path(videos_v1_dirs, pid, vid)]
-    if args.with_window_only:
-        before = len(pairs)
-        pairs = filter_with_window(pairs, args.videos_dir)
-        print(f"{before - len(pairs)} pairs without window on disk skipped")
-    if args.shuffle:
-        random.Random(args.shuffle).shuffle(pairs)
-    if args.limit:
-        pairs = pairs[:args.limit]
-    print(f"Verification queue: {len(pairs)} pairs (PID, video)")
-    counts = {"ACEITO": 0, "NO_TARGET": 0, "AGUARDANDO_JANELA": 0,
-              "SEM_GALERIA": 0, "SEM_JANELA": 0, "SEM_FRAMES": 0,
-              "ERRO": 0}
-    mark = {"t": None, "done": 0}
+    r = sub.add_parser("report")
+    r.add_argument("--phase1",
+                   default="../checkpoints/checkpoint_fase1_busca.json")
+    r.add_argument("--ckpt2",
+                   default="../checkpoints/checkpoint_fase2_download.json")
+    r.add_argument("--ckpt3",
+                   default="../checkpoints/checkpoint_fase3_verificacao.json")
+    r.add_argument("--out",
+                   default="../checkpoints/checkpoint_fase4_relatorio.json")
+    r.add_argument("--legacy-processed",
+                   default="../legacy/legacy_processed.json")
+    r.set_defaults(func=cmd_report)
 
-    def progress(done, pid, vid, result, max_sim):
-        counts[result] = counts.get(result, 0) + 1
-        if mark["t"] is None:
-            mark["t"] = time.monotonic()
-            mark["done"] = done
-        elapsed = time.monotonic() - mark["t"]
-        measured = done - mark["done"]
-        rate = measured / elapsed if elapsed > 0 and measured else 0
-        eta_h = (len(pairs) - done) / rate / 3600 if rate > 0 else 0
-        pace = f"{rate * 3600:.0f} pairs/h, ETA {eta_h:.1f}h" if rate \
-            else "measuring pace"
-        print(f"[{done}/{len(pairs)}] {pid}|{vid}: {result} "
-              f"(max_sim={max_sim:.3f}) | "
-              f"session: {counts['ACEITO']} accepted, "
-              f"{counts['NO_TARGET']} no_target | {pace}")
-
-    pending = []
-    no_gallery = 0
-    done = 0
-    for pid, vid, dur in pairs:
-        if pid not in index:
-            entry = {"status": "SEM_GALERIA", "ts": now_ts()}
-            ckpt3[f"{pid}|{vid}"] = entry
-            append_checkpoint(args.checkpoint, f"{pid}|{vid}", entry)
-            no_gallery += 1
-            continue
-        pending.append((pid, vid, dur))
-    print(f"{no_gallery} SEM_GALERIA pairs recorded; "
-          f"{len(pending)} pairs to verify")
-    pairs = pending
-
-    if not pending:
-        compact_checkpoint(args.checkpoint)
-        print("Nothing to verify in this pass")
-        return 0
-
-    gpus = [int(g) for g in str(args.gpu_ids).split(",") if g != ""] or [0]
-
-    def task(pid, vid, dur):
-        done_windows = ckpt3.get(f"{pid}|{vid}", {}).get("janelas", {})
-        return (pid, vid, dur, done_windows,
-                exhausted_windows(ckpt2, vid, dur))
-
-    if args.workers <= 1:
-        app = get_face_app(args.det_size, gpu_id=gpus[0],
-                           ort_threads=args.ort_threads,
-                           lean_arena=args.lean_arena,
-                           require_cuda=not args.allow_cpu)
-        for pid, vid, dur in pending:
-            _, _, _, done_windows, exhausted = task(pid, vid, dur)
-            try:
-                result, dw, max_sim, demand_pos = process_pair(
-                    app, np.asarray(gallery[index[pid]], dtype=np.float32),
-                    pid, vid, dur, videos_v1_dirs, args.videos_dir,
-                    args.output_dir, done_windows, exhausted)
-                error = None
-            except Exception as e:
-                result, dw, max_sim, demand_pos = \
-                    "ERRO", done_windows, 0.0, None
-                error = f"{type(e).__name__}: {e}"[:300]
-            record_result(args, ckpt3, pid, vid, result, dw,
-                          max_sim, demand_pos, error)
-            done += 1
-            progress(done, pid, vid, result, max_sim)
-            if done % args.compact_every == 0:
-                compact_checkpoint(args.checkpoint)
+    args = parser.parse_args()
+    install_signal_handlers()
+    if args.cmd == "verify" and getattr(args, "loop", False):
+        wait = VERIFY_WAIT
+        while True:
+            if args.func(args):
+                wait = VERIFY_WAIT
+            else:
+                wait = min(wait * 2, VERIFY_WAIT_MAX)
+                print(f"Next pass in {wait:.0f}s", flush=True)
+            time.sleep(wait)
     else:
-        import multiprocessing
-        ctx = multiprocessing.get_context("spawn")
-        wq = ctx.Queue(maxsize=args.workers * 8)
-        rq = ctx.Queue()
-        procs = []
-        for i in range(args.workers):
-            cfg = {"det_size": args.det_size, "gpu_id": gpus[i % len(gpus)],
-                   "ort_threads": args.ort_threads,
-                   "lean_arena": args.lean_arena,
-                   "gallery": args.gallery,
-                   "gallery_index": args.gallery_index,
-                   "videos_v1_dirs": videos_v1_dirs,
-                   "videos_dir": args.videos_dir,
-                   "output_dir": args.output_dir,
-                   "require_cuda": not args.allow_cpu}
-            procs.append(ctx.Process(target=verify_worker,
-                                     args=(wq, rq, cfg), daemon=True))
-        for p in procs:
-            p.start()
-        register_workers(procs)
-        print(f"{len(procs)} workers on GPUs "
-              f"{[gpus[i % len(gpus)] for i in range(args.workers)]}")
-        feeder = threading.Thread(
-            target=feed_queue, args=(wq, pending, task, len(procs)),
-            daemon=True)
-        feeder.start()
-        remaining = len(pending)
-        while remaining > 0:
-            try:
-                res = rq.get(timeout=300)
-            except queue.Empty:
-                if not any(p.is_alive() for p in procs):
-                    print(f"WARNING: all workers died with "
-                          f"{remaining} pairs in the queue; the next pass "
-                          f"resumes them")
-                    drain_queue(wq, feeder)
-                    break
-                continue
-            pid, vid, result, dw, max_sim, demand_pos, error = res
-            record_result(args, ckpt3, pid, vid, result, dw,
-                          max_sim, demand_pos, error)
-            remaining -= 1
-            done += 1
-            progress(done, pid, vid, result, max_sim)
-            if done % args.compact_every == 0:
-                compact_checkpoint(args.checkpoint)
-        shutdown_workers(procs)
-        clear_workers()
+        args.func(args)
 
-    compact_checkpoint(args.checkpoint)
-    ckpt3 = load_checkpoint(args.checkpoint)
-    accepted = sum(1 for v in ckpt3.values() if v.get("status") == "ACEITO")
-    nt = sum(1 for v in ckpt3.values() if v.get("status") == "NO_TARGET")
-    aud = sum(1 for v in ckpt3.values() if v.get("auditar"))
-    print(f"\nVerification: {accepted} ACEITO, {nt} NO_TARGET "
-          f"({aud} flagged for audit)")
-    return done
+
+if __name__ == "__main__":
+    main()
