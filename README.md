@@ -81,14 +81,16 @@ Please click [**Here**](https://github.com/UFPR-IPASP-PR/UFPR-PEs/blob/main/lice
 If you use the UFPR-PEs dataset in your research, please cite our paper:
 
 ```bibtex
-@inproceedings{diano2026ufprpes,
-  title = {{UFPR-PEs}: A {Brazilian} Face Recognition Benchmark with Self-Declared Race/Color Labels},
-  author = {A. {Diano} and B. {Biesseck} and G. {Polo} and V. {Gregorio} and L. {Lopes} and D. {Adam} and D. {Menotti}},
-  year = {2026},
-  booktitle = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
-  pages = {},
-  doi = {}
-}
+@INPROCEEDINGS{11799112,
+  author={Diano, Alexandre and Biesseck, Bernardo and Polo, Gabriel and Gregorio, Vinicius and Lopes, Laura and Addan, Diego and Menotti, David},
+  booktitle={2026 39th SIBGRAPI Conference on Graphics, Patterns and Images (SIBGRAPI)}, 
+  title={UFPR-PEs: A Brazilian Face Recognition Benchmark with Self-Declared Race/Color Labels}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-6},
+  keywords={Faces;Modeling;Videos;Labeling;Face recognition;Color;Printing;Visualization;Conferences;Ranking (statistics)},
+  doi={10.1109/SIBGRAPI72550.2026.11799112}}
 ```
 
 Additionally, consider showing your support by starring this repository.
