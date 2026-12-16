@@ -13,7 +13,9 @@ construction/channels_cache.json
 demanda_janelas.json
 UFPR_PEs
 infra/note.txt
-*.bak_*
+*.bak*
+analysis/fix_gallery/mapa_idcsv_pid.csv
+construction/frame_validator/assignments*
 *.tmp
 
 # Logs
@@ -24,3 +26,72 @@ proxies_health.log
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Segredos e estado do validador
+construction/frame_validator/secret.key
+construction/frame_validator/users.json
+construction/frame_validator/auth_log.jsonl
+construction/frame_validator/assignments*.json
+construction/frame_validator/annotations/
+construction/frame_validator/annotations_frames_v2_OBSOLETO/
+infra/note.txt
+
+# Dados pessoais, dataset e release
+hf_export/
+release/UFPR-PEs_v1.0/
+anonymization/
+listas_055/
+figuras_paper_*/
+
+# Pesos, binarios e embeddings
+models/
+eval_bins/
+elasticface_drive/
+elasticface_drive_base/
+attributes/FIQA/weights/
+face_detection/_datasets_/
+*.pth
+*.pt
+*.onnx
+*.onnx.data
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.parquet
+
+# Saidas de experimentos
+model-benchmark/data/
+model-benchmark/output*/
+model-benchmark/v2snap_*/
+attributes/*/output/
+analysis/**/output*/
+mosaic/
+docs/
+construction/auxiliary/
+checks/*/
+*.out
+*.jsonl
+*.tsv
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Caches
+channels_cache*.json
+construction/channels_cache.json
+
+# Repositorios de terceiros embutidos
+attributes/FIQA/CLIB-FIQA/
+face_detection/scrfd/
+face_selection/arcface_torch/
+
+# Dados de politicos (ainda nao anonimizados)
+construction/politicos_PID*.csv
+
+checks/*.sh
+
+construction/galeria_exclusoes.csv
+
+release/*.py

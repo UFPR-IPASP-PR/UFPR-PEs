@@ -186,7 +186,8 @@ def face_record(face, idx, role, extra=None):
     x, y, w, h = face_xywh(face)
     rec = {
         'idx': idx,
-        'det_score': float(face['DETECTION_SCORE']),
+        # 'det_score': float(face['DETECTION_SCORE']),
+        'det_score': float(face['DETECTION_SCORE']) if 'DETECTION_SCORE' in face else None,
         'bbox_xyxy': [round(x, 2), round(y, 2), round(x + w, 2), round(y + h, 2)],
         'landmarks': [[float(face[kx]), float(face[ky])] for kx, ky in LMK_KEYS if kx in face and ky in face],
         'role': role,

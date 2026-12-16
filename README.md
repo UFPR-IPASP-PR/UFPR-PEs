@@ -35,6 +35,41 @@ Here are some examples from the dataset:
   <img src="https://www.inf.ufpr.br/adsouza/assets/grid-politicians-full.png" alt="Grid mosaic" width="80%">
 </p>
 
+## Repository structure
+
+This repository holds the code used to build and evaluate UFPR-PEs. Images, videos and frames are not stored here. They live in a separate dataset root (`BASE_V3` in `construction/common.py`).
+
+```
+construction/          dataset construction
+  common.py            shared paths, thresholds and checkpoint helpers
+  pipeline_v2.py       entry point: gallery, download, verify, orchestrate, report
+  search_videos.py     phase 1, round 1: YouTube search per politician
+  search_videos_v2.py  phase 1, round 2: politicians without videos and the 2020 catalog
+  download.py          phase 2: 30 s video windows through the proxy pool
+  verify.py            phase 3: face verification against the TSE portrait (ArcFace R100)
+  build_catalog_2020.py, extract_photos_2020.py, fill_urls_2020.py
+                       extension of the catalog with candidates elected in 2020
+  create_v1.py, trim_v1_frames.py, gallery_v1.py, build_v1full_manifest.py, add_v2_landmarks.py
+                       assembly of the v1 release (manifests, frame budget, gallery)
+  blur_faces.py, blur_faces_v2.py, qr_pass.py
+                       anonymization: blur of non-target faces, on-screen text and QR codes
+  frame_validator/     web tool for the manual validation of frames
+  auxiliary/           v1 manifests (dataset_v1_manifest*.csv) read by the scripts above
+analysis/v1_evaluate/  query lists and crops for the benchmark
+model-benchmark/       embedding extraction (embed.py), bias evaluation (evaluate.py),
+                       one wrapper per face recognition model, group difference analysis
+attributes/            per-image attributes: CLIB-FIQA quality (FIQA/) and skin tone ITA (ITA/)
+anonymization/         politician metadata without direct identifiers, and data dictionary
+release/, hf_export/   packaging of the release and upload to Hugging Face
+mosaic/                scripts for the sample mosaic shown above
+face_detection/, face_selection/, face_blurring/
+                       third-party detection, recognition and blur tools used by the pipeline
+infra/                 proxy and VPN pool setup (credentials are not versioned)
+docs/                  run commands
+```
+
+Run state is not versioned: `checkpoints/` (progress of each phase), `embeddings/` (gallery embeddings) and `legacy/` (state from the first collection).
+
 ## How to obtain the Dataset
 
 The UFPR-PEs dataset is released for academic research only and is free to researchers from educational or research institutes for **non-commercial purposes**.

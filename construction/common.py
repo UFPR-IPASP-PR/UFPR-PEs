@@ -45,7 +45,7 @@ PERMANENT_PATTERNS = ["private video", "video unavailable", "removed",
                       "this video is unavailable"]
 LIVE_PATTERNS = ["this live event will begin", "premieres in",
                  "premiere will begin"]
-TERMINAL_STATUSES = ("OK", "PERMANENT", "BLOCKED", "GEO")
+TERMINAL_STATUSES = ("OK", "PERMANENT", "GEO")
 TERMINAL_VERIFY_STATUSES = ("ACEITO", "NO_TARGET", "SEM_GALERIA",
                             "SEM_JANELA", "SEM_FRAMES")
 MAX_ATTEMPTS = 10

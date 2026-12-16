@@ -99,11 +99,15 @@ def cmd_orchestrate(args):
             f"--workers {args.verify_workers} --gpu-ids {gpus[0]} "
             f"--ort-threads {args.ort_threads} --with-window-only "
             f"--videos-v1 {args.videos_v1}"))
+    dl_files = "".join(f" --{flag} {value}" for flag, value in (
+        ("phase1", args.phase1), ("checkpoint", args.checkpoint),
+        ("demand", args.demand)) if value)
     for i, p in enumerate(proxies):
         tmux_windows.append((f"dl_{p['name']}",
                              f"{py} {here} download --proxy {p['name']} "
                              f"--shard {i}/{len(proxies)} "
-                             f"--proxy-retries {args.proxy_retries} --loop"))
+                             f"--proxy-retries {args.proxy_retries} --loop"
+                             f"{dl_files}"))
     if not tmux_windows:
         print("Nothing to orchestrate (no proxies and --no-verify)")
         return
@@ -296,6 +300,13 @@ def main():
     o.add_argument("--proxy-retries", type=int, default=3,
                    help="passed to each download worker; 1 keeps strict "
                         "isolation of 1 worker per exit IP")
+    o.add_argument("--phase1", default="",
+                   help="passed to each download worker (e.g. the round-2 "
+                        "checkpoint_fase1_busca_r2.json)")
+    o.add_argument("--checkpoint", default="",
+                   help="passed to each download worker")
+    o.add_argument("--demand", default="",
+                   help="passed to each download worker")
     o.set_defaults(func=cmd_orchestrate)
 
     e = sub.add_parser("mirror")

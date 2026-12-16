@@ -49,6 +49,7 @@ button, input { font-family: inherit; }
   width: 100%; padding: 12px 14px; font-size: 15px; letter-spacing: 1px;
   background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; color: var(--text);
 }
+#login input + input { margin-top: 10px; }
 #login input:focus { outline: none; border-color: var(--cursor); }
 #login button {
   width: 100%; margin-top: 14px; padding: 12px; font-size: 14px; font-weight: 600;
@@ -85,6 +86,11 @@ aside {
 .who b { color: var(--cursor); }
 .who-count { margin-top: 4px; }
 .who-count span { color: var(--text); }
+.who button {
+  margin-left: 8px; padding: 1px 8px; font-size: 11px; cursor: pointer;
+  background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 5px;
+}
+.who button:hover { color: var(--text); border-color: var(--muted); }
 
 .legend { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 7px; }
 .legend .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
@@ -129,6 +135,7 @@ main { display: flex; flex-direction: column; overflow: hidden; }
   border: 2px solid var(--cursor); border-radius: 2px;
 }
 .thumb.frameview .box { display: block; }
+.thumb.thumbsrv .box { display: none !important; }
 .thumb .tag {
   position: absolute; top: 4px; left: 4px; z-index: 5;
   font-family: "IBM Plex Mono", monospace; font-size: 9px; font-weight: 600; letter-spacing: .5px;
@@ -184,8 +191,9 @@ main { display: flex; flex-direction: column; overflow: hidden; }
 <div id="login">
   <div class="card">
     <h1>Validador de Frames</h1>
-    <p>Digite seu identificador de anotador exatamente como combinado.</p>
-    <input id="annInput" class="mono" autocomplete="off" placeholder="ex: AD" autofocus>
+    <p>Digite seu identificador de anotador e a senha que você recebeu.</p>
+    <input id="annInput" class="mono" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="identificador (ex: ad)" autofocus>
+    <input id="passInput" class="mono" type="password" autocomplete="current-password" placeholder="senha">
     <button id="loginBtn">Entrar</button>
     <div id="loginErr" class="err"></div>
   </div>
@@ -206,10 +214,10 @@ main { display: flex; flex-direction: column; overflow: hidden; }
       <span class="label" style="margin-top:8px">Face alvo do frame</span>
       <span class="mono" id="faceLabel" style="font-size:12px">—</span>
     </div>
-        <div class="who">
-          Anotador: <b id="whoLabel" class="mono"></b>
-          <div class="who-count">Anotados por você: <span id="mineLabel" class="mono">—</span></div>
-        </div>
+    <div class="who">
+      Anotador: <b id="whoLabel" class="mono"></b><button id="logoutBtn">Sair</button>
+      <div class="who-count">Anotados por você: <span id="mineLabel" class="mono">—</span></div>
+    </div>
     <div class="legend">
       <div class="row"><span><span class="swatch" style="background:var(--selected)"></span>selected</span><span><span class="swatch" style="background:var(--discarded)"></span>discarded</span></div>
       <div class="row"><span>Mover cursor</span><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span></div>
@@ -247,6 +255,7 @@ main { display: flex; flex-direction: column; overflow: hidden; }
 <script>
 const TARGET = 132, GAP = 6, PREFETCH_AHEAD = 5, FACE_PAD = 2.2;
 const $ = id => document.getElementById(id);
+const AUTH_URLS = new Set(["/api/login", "/api/me"]);
 
 const state = {
   annotator: null,
@@ -281,38 +290,82 @@ async function api(url, opts) {
   if (!r.ok) {
     let detail = r.statusText;
     try { detail = (await r.json()).detail || detail; } catch (e) {}
+    if (r.status === 401 && !AUTH_URLS.has(url)) showLogin(detail);
     throw new Error(detail);
   }
   return r.json();
 }
 
+function showLogin(message) {
+  $("app").classList.remove("active");
+  $("login").style.display = "";
+  $("loginErr").textContent = message || "";
+  $("annInput").value = state.annotator || "";
+  $("passInput").value = "";
+  (state.annotator ? $("passInput") : $("annInput")).focus();
+}
+
+function resetSession(annotator) {
+  if (state.annotator !== annotator) state.marks.clear();
+  state.annotator = annotator;
+  state.queue = [];
+  state.queueOffset = 0;
+  state.exhausted = false;
+  state.idx = -1;
+  state.current = null;
+  state.cache.clear();
+}
+
+async function enterApp(annotator) {
+  resetSession(annotator);
+  $("whoLabel").textContent = annotator;
+  $("login").style.display = "none";
+  $("app").classList.add("active");
+  await fetchQueueBatch();
+  await fetchStats();
+  if (state.queue.length === 0) return showDone();
+  state.idx = 0;
+  await loadPid(state.queue[0]);
+}
+
 async function doLogin() {
-  const name = $("annInput").value.trim();
+  const name = $("annInput").value.trim().toLowerCase();
+  const password = $("passInput").value;
   $("loginErr").textContent = "";
-  if (!name) return;
+  if (!name || !password) return;
   try {
     const res = await api("/api/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ annotator: name }),
+      body: JSON.stringify({ annotator: name, password }),
     });
-    state.annotator = res.annotator;
-    $("whoLabel").textContent = state.annotator;
-    $("login").style.display = "none";
-    $("app").classList.add("active");
-    await fetchQueueBatch();
-    await fetchStats();
-    if (state.queue.length === 0) return showDone();
-    state.idx = 0;
-    await loadPid(state.queue[0]);
+    $("passInput").value = "";
+    await enterApp(res.annotator);
   } catch (e) {
     $("loginErr").textContent = e.message;
   }
 }
 
+async function doLogout() {
+  try { await api("/api/logout", { method: "POST" }); } catch (e) {}
+  state.marks.clear();
+  state.annotator = null;
+  state.current = null;
+  showLogin("");
+}
+
+async function resumeSession() {
+  try {
+    const me = await api("/api/me");
+    await enterApp(me.annotator);
+  } catch (e) {
+    $("annInput").focus();
+  }
+}
+
 async function fetchStats() {
   try {
-    const s = await api(`/api/stats?annotator=${encodeURIComponent(state.annotator)}`);
+    const s = await api("/api/stats");
     state.totalDataset = s.total;
     state.annotatedTotal = s.annotated;
     if (s.mine_total != null) $("mineLabel").textContent = `${s.mine_done} / ${s.mine_total}`;
@@ -321,7 +374,7 @@ async function fetchStats() {
 
 async function fetchQueueBatch() {
   if (state.exhausted) return;
-  const res = await api(`/api/queue?annotator=${encodeURIComponent(state.annotator)}&offset=${state.queueOffset}&limit=20`);
+  const res = await api(`/api/queue?offset=${state.queueOffset}&limit=20`);
   state.queue.push(...res.pids);
   state.queueOffset += res.pids.length;
   state.totalPending = res.total_pending;
@@ -337,8 +390,9 @@ async function ensureQueueAhead() {
 
 async function fetchPid(pid) {
   if (state.cache.has(pid)) return state.cache.get(pid);
-  const data = await api(`/api/pid/${encodeURIComponent(pid)}?annotator=${encodeURIComponent(state.annotator)}`);
+  const data = await api(`/api/pid/${encodeURIComponent(pid)}`);
   state.cache.set(pid, data);
+  while (state.cache.size > 8) state.cache.delete(state.cache.keys().next().value);
   return data;
 }
 
@@ -409,7 +463,7 @@ function prefetchNext() {
   const next = state.queue[state.idx + 1];
   if (!next) return;
   fetchPid(next).then(data => {
-    data.frames.slice(0, state.perPage).forEach(f => { const im = new Image(); im.src = f.url; });
+    data.frames.slice(0, state.perPage).forEach(f => { const im = new Image(); im.src = thumbUrl(f); });
   }).catch(() => {});
 }
 
@@ -458,6 +512,26 @@ function updateCursorInfo() {
   face.textContent = `${w}×${h}px · sim ${sim} · ${f.n_faces} face(s)`;
 }
 
+// miniatura gerada no servidor (recorte do rosto ou frame reduzido com bbox desenhado);
+// se o servidor nao tiver /thumb, volta para o frame original com o layout antigo
+let thumbsOk = true;
+function thumbUrl(f) {
+  return `/thumb/${f.path.split("/").map(encodeURIComponent).join("/")}?mode=${state.frameView ? "frame" : "face"}`;
+}
+function setThumb(div, im, f) {
+  const original = () => {
+    im.removeAttribute("style");
+    im.onerror = null;
+    im.onload = () => layoutThumb(div, im, f.bbox);
+    im.src = f.url;
+  };
+  if (!thumbsOk) { original(); return; }
+  im.style.cssText = "width:100%;height:100%;object-fit:contain;position:absolute;left:0;top:0;";
+  div.classList.add("thumbsrv");
+  im.onerror = () => { thumbsOk = false; div.classList.remove("thumbsrv"); original(); };
+  im.src = thumbUrl(f);
+}
+
 function layoutThumb(div, img, bbox) {
   const tw = div.clientWidth, th = div.clientHeight;
   const nw = img.naturalWidth, nh = img.naturalHeight;
@@ -501,13 +575,12 @@ function render() {
     div.className = "thumb " + f.folder + (marks.has(f.path) ? " marked" : "") + (gi === state.cursor ? " cursor" : "");
     div.dataset.gi = gi;
     if (state.frameView) div.classList.add("frameview");
-    div.innerHTML = `<span class="tag">${f.folder === "selected" ? "SEL" : "DIS"}</span><img loading="lazy" draggable="false" src="${f.url}"><div class="box"></div>`;
+    div.innerHTML = `<span class="tag">${f.folder === "selected" ? "SEL" : "DIS"}</span><img loading="lazy" decoding="async" draggable="false"><div class="box"></div>`;
     div.addEventListener("mousedown", e => { e.preventDefault(); startDrag(gi); });
     div.addEventListener("mouseenter", () => { if (state.dragging) applyDrag(gi); });
     m.appendChild(div);
     const im = div.querySelector("img");
-    const place = () => layoutThumb(div, im, f.bbox);
-    if (im.complete && im.naturalWidth) place(); else im.addEventListener("load", place);
+    setThumb(div, im, f);
   });
   $("errCount").textContent = marks.size;
   $("pageLabel").textContent = `${state.page + 1} / ${totalPages()}`;
@@ -574,7 +647,7 @@ async function commitAndNext() {
     const res = await api(`/api/pid/${encodeURIComponent(pid)}/commit`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ annotator: state.annotator, error_paths: [...marks] }),
+      body: JSON.stringify({ error_paths: [...marks] }),
     });
     state.cache.delete(pid);
     await fetchStats();
@@ -610,7 +683,9 @@ function showDone() {
 }
 
 $("loginBtn").onclick = doLogin;
-$("annInput").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+$("annInput").addEventListener("keydown", e => { if (e.key === "Enter") $("passInput").focus(); });
+$("passInput").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+$("logoutBtn").onclick = doLogout;
 $("nextBtn").onclick = commitAndNext;
 $("backBtn").onclick = goBack;
 
@@ -640,6 +715,8 @@ document.addEventListener("keydown", e => {
     case "Backspace": e.preventDefault(); goBack(); break;
   }
 });
+
+resumeSession();
 </script>
 </body>
 </html>

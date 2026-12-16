@@ -21,6 +21,16 @@ from common import (AUDIT_MAX, AUDIT_MIN, CS_SELECT, CS_THRESHOLD,
                     register_workers, run_group, save_json, shutdown_workers,
                     window_positions)
 
+# A CUDA failure poisons the onnxruntime context: every later pair fails in
+# seconds. Recording them as ERRO burns attempts of healthy pairs (24/10/2026:
+# Xid 69+32 on GPU 0 turned ~79k pairs into ERRO), so verify stops instead.
+CUDA_FATAL = ("CUDA failure", "CUDNN failure", "cudaError", "CUDA error",
+              "CUDA_ERROR")
+
+
+def is_cuda_fatal(error):
+    return bool(error) and any(p in error for p in CUDA_FATAL)
+
 
 def extract_frames(video_path, tmp_dir, start=None):
     cap = WINDOW_DUR if start is not None else SHORT_VIDEO
@@ -158,7 +168,7 @@ def process_pair(app, target_emb, pid, vid, dur, videos_v1_dirs, videos_dir,
         if flag == "DEMAND":
             if demand_pos is None:
                 demand_pos = pos
-            break
+            continue
         if flag == "SKIP":
             continue
         pending.append((pos, path, start))
@@ -187,6 +197,9 @@ def process_pair(app, target_emb, pid, vid, dur, videos_v1_dirs, videos_dir,
                 if accepted:
                     result = "ACEITO"
                     break
+
+    if result == "ACEITO":
+        demand_pos = None
 
     if result is None:
         all_positions = window_positions(dur)[:MAX_WINDOWS]
@@ -222,7 +235,7 @@ def build_verify_queue(phase1, legacy_processed, ckpt3):
             state = previous.get("status")
             if state in TERMINAL_VERIFY_STATUSES:
                 continue
-            if state in ("ERRO", "AGUARDANDO_JANELA") and \
+            if state == "ERRO" and \
                     previous.get("tentativas", 0) >= MAX_ATTEMPTS:
                 continue
             pairs.append((pid, vid, v.get("duration", 0)))
@@ -391,6 +404,11 @@ def cmd_verify(args):
                 result, dw, max_sim, demand_pos = \
                     "ERRO", done_windows, 0.0, None
                 error = f"{type(e).__name__}: {e}"[:300]
+                if is_cuda_fatal(error):
+                    compact_checkpoint(args.checkpoint)
+                    raise SystemExit(f"CUDA failure on {pid}|{vid}, pair not "
+                                     f"recorded; check the GPU and restart:"
+                                     f"\n{error}")
             record_result(args, ckpt3, pid, vid, result, dw,
                           max_sim, demand_pos, error)
             done += 1
@@ -437,6 +455,14 @@ def cmd_verify(args):
                     break
                 continue
             pid, vid, result, dw, max_sim, demand_pos, error = res
+            if is_cuda_fatal(error):
+                drain_queue(wq, feeder)
+                shutdown_workers(procs)
+                clear_workers()
+                compact_checkpoint(args.checkpoint)
+                raise SystemExit(f"CUDA failure on {pid}|{vid}, pair not "
+                                 f"recorded; check the GPU and restart:"
+                                 f"\n{error}")
             record_result(args, ckpt3, pid, vid, result, dw,
                           max_sim, demand_pos, error)
             remaining -= 1
